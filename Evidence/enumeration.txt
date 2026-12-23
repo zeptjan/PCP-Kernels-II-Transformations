@@ -1,0 +1,33 @@
+Distinct labelled induced graphs checked: 1953125
+All mask/subset pairs: 134217728
+Empty: 512 Full: 512 Nonempty proper: 134216704
+Nonempty proper failures: 0
+Single deletions with 5 kernels: 6912
+Single deletions with 7 kernels: 2304
+All predicted single-deletion kernel sets matched.
+Nonempty proper, 1 kernels: 125158912
+Nonempty proper, 2 kernels: 7882752
+Nonempty proper, 3 kernels: 141312
+Nonempty proper, 4 kernels: 148992
+Nonempty proper, 5 kernels: 709632
+Nonempty proper, 6 kernels: 165888
+Nonempty proper, 7 kernels: 4608
+Nonempty proper, 8 kernels: 4608
+8-kernel retained set (bit mask) 4047 weight 256
+8-kernel retained set (bit mask) 4079 weight 256
+8-kernel retained set (bit mask) 4083 weight 256
+8-kernel retained set (bit mask) 4091 weight 256
+8-kernel retained set (bit mask) 4092 weight 256
+8-kernel retained set (bit mask) 4094 weight 256
+8-kernel retained set (bit mask) 61503 weight 256
+8-kernel retained set (bit mask) 192575 weight 256
+8-kernel retained set (bit mask) 208959 weight 256
+8-kernel retained set (bit mask) 241727 weight 256
+8-kernel retained set (bit mask) 245823 weight 256
+8-kernel retained set (bit mask) 254015 weight 256
+8-kernel retained set (bit mask) 259008 weight 256
+8-kernel retained set (bit mask) 261056 weight 256
+8-kernel retained set (bit mask) 261312 weight 256
+8-kernel retained set (bit mask) 261824 weight 256
+8-kernel retained set (bit mask) 261888 weight 256
+8-kernel retained set (bit mask) 262016 weight 256

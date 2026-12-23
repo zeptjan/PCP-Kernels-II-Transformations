@@ -1,0 +1,13 @@
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.synctex.gz
+/audit
+/audit.exe
+.DS_Store
+Thumbs.db

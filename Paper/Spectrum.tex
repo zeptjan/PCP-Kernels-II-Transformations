@@ -1,0 +1,27 @@
+\page{Eight kernels after several deletions}
+\boxnote{\textbf{Theorem 10.} Every induced subgraph of the family in Section 9 has at most eight PCP-kernels. Equality occurs exactly as follows. Choose an enabled chord with source $t$ in a block $P$. Keep $t,t-1,t-2,t-3$ there, optionally also $t+2$. Keep all of the next block and none of the third. All indices use the original cyclic order.}
+
+\sub{An example attaining eight}
+Keep $0,1,2,3$ in $P$, the next block $B$ and nothing else. Enable $3\to0$ in $P$. Write $w_i$ for the original crossing target of position $i$. Each kernel has one $w_i$ because $B$ is intact and has no remaining exit. The chain in $P$ allows at most one additional member.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lll@{}}\toprule
+Choice in $B$ & Allowed addition in $P$ & Reason\\\midrule
+$w_0,w_1,w_2$ & $3$ & $3$ needs absorption and $0$ reaches the choice\\
+$w_3$ & none & every position reaches $w_3$\\
+$w_4,w_5$ & $0$ or $3$ & no crossing to the choice survives\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed, if 3 is omitted and cannot reach the choice in $B$, its only remaining target is 0. The return to 0 absorbs 1 and 2 via 3. This gives $3+1+4=8$.
+
+\sub{Proof by finite enumeration}
+A block state records a retained set $U$ and the enabled chords with both ends retained. The three potential chords pair off the six positions. Each pair has five states (neither endpoint, either endpoint alone, or both with the chord off or on). There are $125$ states per block.
+
+For a state $d$, let $X$ be a proposed local slice and $Y$ the proposed slice in the next block. Compute $H_d(t,X,Y)$ by starting at a retained $t$ and testing whether a positive alternating path hits a selected vertex. Test the rotation and chord into $X$ and the crossing into $Y$. Only a rotation can continue. In that case remove $t$ and repeat from $t+1$. Six calls with a live source suffice since each removes a different position. When all slices lie in the retained sets this tests exactly the desired paths, by induction on the positions still available.
+\[
+ M_d(X,Y)=1 \quad\Longleftrightarrow\quad
+ \forall t,\quad t\in X\ \longleftrightarrow\ (t\in U\ \land\ \neg H_d(t,X,Y)).
+\]
+The three simultaneous tests enforce containment, independence and absorption. Thus the count for states $a,b,c$ is $\sum_{X,Y,Z}M_a(X,Y)M_b(Y,Z)M_c(Z,X)$. Each slice has 64 choices. We omit empty rows. Lean checks all $125^3$ state triples for duplicate-free enumeration, the bound and the exact equality test above. A separate C++ search confirms the result directly from the arcs.\done
+
+\lead{Multiplicity.}The unique full block has predecessor $P$. The unique four-position run in $P$ ends at $t$, and the presence of $t+2$ fixes the last choice. Thus $s$ enabled chords give $2s$ distinct retained sets. Over all labelled graphs this gives $9\cdot2\cdot256=4{,}608$ cases.

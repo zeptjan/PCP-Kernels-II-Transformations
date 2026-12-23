@@ -1,0 +1,6 @@
+name = "one-sided-cloning"
+version = "1.0.0"
+defaultTargets = ["Audit"]
+[[lean_lib]]
+name = "Audit"
+roots = ["Stretch","Paths","Pairs","Counting","Cycles","Project","Lift","CloneCount","Audit"]

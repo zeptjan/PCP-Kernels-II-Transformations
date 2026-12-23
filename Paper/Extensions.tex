@@ -1,0 +1,249 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,array,graphicx}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,titlesec,xcolor}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{162D43}\definecolor{jade}{HTML}{006D64}
+\definecolor{rust}{HTML}{A33D19}\definecolor{blue}{HTML}{2658A6}
+\definecolor{mute}{HTML}{4D6578}\definecolor{wash}{HTML}{EDF6F4}
+\colorlet{oneX}{rust}
+\usepackage[colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,pdftitle={Attachments, sizes and two recolourings},pdfauthor={zeptjan}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{jade}\bfseries PCP-KERNELS\quad / \quad II\quad / \quad SUPPLEMENT}
+\fancyhead[R]{\sffamily\footnotesize\color{mute}zeptjan\quad\textbullet\quad 23 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}Research draft\quad / \quad Human review pending}
+\fancyfoot[R]{\sffamily\small\color{jade}\bfseries\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\color{jade}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{jade}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-18pt}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\pc}{\rightsquigarrow}
+\newcommand{\K}{\kappa}
+\newcommand{\arr}{\rightarrow}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\page}[1]{\clearpage\section*{#1}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\lab}[1]{{\sffamily\small\bfseries\color{jade}#1}}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont Attachments, sizes and two recolourings\par}
+\smallskip
+{\sffamily\large\color{jade}zeptjan}\quad{\sffamily\small\color{mute}Supplement to Paper II \enspace/\enspace Revision 6}
+\bigskip
+
+\boxnote{\textbf{How much can the kernel count change?} On one 23-vertex graph, two individual recolourings create 16 and 13 properly coloured path kernels. Applying both gives just five. All four colourings have the same five walk kernels. This example leads to a family on page 4.}
+
+\sub{The exact condition for restricting a kernel}
+Use the relation $F$ of properly coloured simple paths on the old vertices, or any finite irreflexive relation. An independent set absorbs a vertex when that vertex can reach some member of the set. All relations below concern endpoints. Restricting a relation keeps its entries even when a witnessing path passes through a vertex that was removed.
+
+Attach a nonempty set $Y$ of $q$ fresh vertices at $v$. Every two distinct members of $Y\cup\{v\}$ reach each other, old pairs are unchanged, and there are no other connections. Call an old independent set \emph{punctured at $v$} if it absorbs all omitted old vertices except possibly $v$.
+
+\lead{Classification.}Every extended kernel consists of a punctured set $K$ and a fresh choice. If $v\in K$, the fresh choice is empty. If $v\notin K$, choose exactly one member of $Y$. All such choices work.
+
+\lead{Proof.}Every omitted old vertex other than $v$ needs an old absorber. Independence permits at most one choice on $Y\cup\{v\}$ and absorption of $Y$ forces one. Conversely that choice absorbs every omitted member of $Y\cup\{v\}$ and introduces no conflict. All remaining conditions hold by the punctured property.\done
+
+\lead{Consequence.}Every kernel restricts to an old kernel exactly when every punctured set omitting $v$ absorbs $v$. Let $a,b$ count old kernels containing and omitting $v$, respectively. Let $d$ count punctured sets that omit $v$ and fail to absorb it. The exact new count is
+\[
+                        a+q(b+d).
+\]
+Thus $qd$ counts precisely the kernels missed by applying the usual lifting rule at an unsafe vertex. The paper's witness $w$ forces $d=0$. On the relation with only $0\to1\to2\to3$, puncturing at 0 forces 3 and 1 in and 2 out. Hence 0 is absorbed but the only possible witness, 1, reaches 2, which 0 cannot reach.
+
+\lead{Why this matters.}In the triangle seed on page 5, attaching $2\to11\to12\to2$ with colours $0,1,2$ blocks both crossings. The old graph has no kernel. The set $\{1,6\}$ leaves only 2 unabsorbed, and $\{1,6,11\}$ is a new kernel.
+
+{\small\color{mute}Lean checks the criterion and both examples. For the counting formula and the equivalence between safety and $d=0$, see \code{AttachmentCount.lean}.}
+
+\page{How large are the kernels?}
+In the ordinary edited family of Theorem 1 fix $h\ge4$, $k\ge0$, and put $m=h-2$. Each kernel chooses an interior of $P$ and exactly one vertex on each of the $k+1$ cycles beginning with $R$, excluding $C$. Consecutive cycles share a vertex. Selecting it satisfies two consecutive cycles with one choice.
+
+\sub{A matching on a path}
+Represent the cycles in order by $k+1$ points. Mark the gap between two consecutive points if their common vertex is chosen. Two marked gaps cannot touch. Conversely any such matching fixes its shared vertices. Each unmatched point has $m$ private choices except the last, which has $m+1$. For $k=0$ the only cycle offers $h-1$ choices because $C$ is excluded. These statements follow by repeated restriction and lifting in Lemma 4.
+
+\begin{center}
+\begin{tikzpicture}[x=1.8cm]
+\draw[mute,thick] (0,0)--(5,0);
+\foreach \a/\b in {0/1,3/4}{\draw[jade,line width=4pt] (\a,0)--(\b,0);}
+\foreach \i/\lab in {0/R,1/F_1,2/F_2,3/F_3,4/F_4,5/F_5}{
+\node[circle,draw=ink,fill=white,minimum size=8mm,inner sep=0pt](p\i) at (\i,0){$\lab$};}
+\node[below,font=\small] at (2,-.28){$m$ choices};
+\node[below,font=\small] at (5,-.28){$m+1$ choices};
+\end{tikzpicture}
+
+{\small\color{mute}Two marked gaps cover four cycles. The other two cycles each need a private vertex.}
+\end{center}
+Write $D(n,j)=\binom{n-j}{j}m^{n-2j}$ when $0\le2j\le n$, and zero otherwise. Compress $j$ pairs into single positions. Choose their positions among $n-j$ slots and fill the remaining points independently. The extra option at the final point leaves a path one point shorter. Hence the number of kernels of size $k+2-j$ is
+\[
+                (h-1)\big[D(k+1,j)+D(k,j)\big].
+\]
+Every size from $1+\lceil(k+1)/2\rceil$ through $k+2$ occurs.
+
+\boxnote{\textbf{The sharper lower bound counts precisely the largest kernels.} Setting $j=0$ gives $(h-1)^2(h-2)^k$. At $h=4,k=20$ there are 69 kernels of minimum size 12, and 9,437,184 of maximum size 22. The total over all sizes is 395,508,969.}
+
+\lead{Optimal coefficient.}The bound also follows from $T_0=(h-1)^2$ and $T_{k+1}\ge mT_k$ for all $k\ge0$. Equality at $k=0$ makes $(h-1)^2$ the largest coefficient valid for all $k$ at base $m$. The exact growth rate is larger. The two roots of the recurrence are $\lambda=(m+\sqrt{m^2+4})/2$ and $-1/\lambda$. The coefficient of $\lambda^k$ is $(T_1+T_0/\lambda)/(\lambda+1/\lambda)>0$, so $T_k=\Theta(\lambda^k)$ for fixed $h$.
+
+{\small\color{mute}Lean checks the distribution, the size range and the maximum count. The matching interpretation, optimality of the coefficient and growth rate are written deductions.}
+
+\page{What a walk can recover}
+Allowing repeated vertices while keeping the colour rule gives \emph{walk reachability}. Test independence between distinct kernel members. A walk can use a detour even when a simple path cannot.
+
+\sub{The edit at the end of $U$}
+Before recolouring, the last arc of $U$ enters $C$ in 2 and the first arc of $R$ leaves in 2. After the edit the arrival is 0. In an old walk the preceding arc into the tail has colour 1, and the exits at $C$ have colours 1 and 2. Thus all old walks remain valid.
+
+Conversely replace each occurrence of the new arc by the old arc followed by $CB,BA,W$. This starts after 2 with colours $1,2,1$ and finishes back at $C$ in 0. It restores exactly the colour needed for the rest of the walk. This works for every occurrence, even in a walk returning to its start. It preserves which ordered pairs are reachable. Walk lengths may change.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1.55cm,y=1.05cm,
+pt/.style={circle,draw=ink!55,minimum size=.72cm,inner sep=1pt,font=\small},
+cc/.style={above,font=\small\sffamily\bfseries}]
+\node[left,font=\sffamily\small\bfseries] at (-.50,0){Before};
+\node[left,font=\sffamily\small\bfseries] at (-.50,-1.23){After};
+\foreach \i/\n in {0/U_2,1/C,2/B,3/A,4/W_1,5/C,6/R_1}{\node[pt](a\i) at (\i,0){$\n$};}
+\foreach \i/\j/\c/\n in {0/1/blue/2,1/2/rust/1,2/3/blue/2,3/4/rust/1,4/5/jade/0,5/6/blue/2}{\draw[->,thick,\c] (a\i)--node[cc]{\n}(a\j);}
+\foreach \i/\n in {0/U_2,1/C,2/R_1}{\node[pt](b\i) at (\i,-1.23){$\n$};}
+\draw[->,thick,jade](b0)--node[cc]{0}(b1);
+\draw[->,thick,blue](b1)--node[cc]{2}(b2);
+\node[anchor=west,text width=5.9cm,font=\small,text=mute] at (2.58,-1.23){For $h=4$ the detour visits $C$ twice. The direct path visits it once.};
+\end{tikzpicture}
+\end{center}
+
+\sub{Which sets qualify?}
+In the starting graph put $Z=R\cup\{C\}$. A walk starting inside $R$ stays in $Z$ because arrival at $C$ in 1 blocks $CB$. Every kernel must meet $Z$. Every vertex can reach every distinct member of $Z$ by a proper walk. Indeed, in the edited graph $Q,U$ can enter $R$ through $U$. From $P$ finish at $A$, take $T,BA,W$, and continue into $R$. This repeats $A$. From $A,B,T,W$ take the corresponding suffix. Within $Z$ follow the proper cycle. The detour transfers all of these connections back.
+
+The walk kernels are precisely the $h$ singletons in $Z$. Each edited path kernel contains a $P,R$ pair, which conflicts under walks. At an attachment, the blocked turns prevent crossing even by a walk. A return through a fresh cycle cannot join an old arc to another old arc. The same witness as in Lemma 4 works. Thus both notions use the same lifting rule and disjointness persists for every $k$.
+
+The walk count starts from the pair $(1,h-1)$ and follows the update on page 6 of the paper. At 77 vertices it gives 186,444,716 identical walk kernels in both colourings. The simple-path count changes from zero to 395,508,969.
+
+{\small\color{mute}Lean checks the general result for the standard filling in \code{Amp.exactBoth} and the 77-vertex case in \code{Amp.both77}.}
+
+\page{Two edits on the same graph}
+\lead{Construction.}Take $h\ge5$. In addition to the usual edit at the end of $U$, allow the first colour of $W$ to change from 1 to 0. Its second colour must be 2. The paper's backwards filling already does this for odd $h$, since it alternates 0 and 2 backwards from the last 0. For even $h\ge6$ use $(1,2)^{(h-4)/2},1,0$ on $W$, where the exponent denotes repetition. This is a different starting filling. It is proper and has the same endpoints. Private chain interiors permit any proper filling with those endpoints, since only the junctions offer a choice of exit.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& Neither & $U$ only & $W$ only & Both\\\midrule
+Path kernels, $h=5,k=0$ & 0 & 16 & 13 & 5\\
+Path kernels, $h=5,k=1$ & 0 & 52 & 43 & 17\\
+Walk kernels, $h=5,k=0$ & 5 & 5 & 5 & 5\\
+Walk kernels, $h=5,k=1$ & 17 & 17 & 17 & 17\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Exact gains.}The $U$ edit opens $(Q\cup U)\times R$. The $W$ edit opens
+\[
+             P\times(W\cup\{C\}\cup U\cup R).
+\]
+Indeed the new turn at $A$ comes from $P$, since $BA$ ends in 2. Repetition of $A$ forces the source of any new simple path to be inside $P$. After taking $W$ one may stop there, reach $C$, enter $R$, or take $CB$ and enter $U$. Finishing $U$ would repeat $C$, and taking $BA$ repeats $A$. These destinations are all new from $P$. A path using the new turn from $P$ must begin in $P$. It cannot then finish $U$, so no simple path uses both new turns. No old turn is lost. The gains therefore add and the cycles stay proper.
+
+\lead{Kernels at $k=0$.}With $W$ alone, $\{C\}$ works. Otherwise an interior $r$ of $R$ is forced. It excludes every other label except $Q,U$. Since $Q$ reaches $U$, and $U$ reaches neither $Q$ nor $r$, choose exactly one $u\in U$. Every such pair works. With both edits every vertex reaches every distinct member of $Z$, and $R$ cannot escape $Z$. Exactly the singletons in $Z$ work.
+
+\lead{Walks.}To simulate a newly allowed $P,W$ turn in the old graph insert $T,BA$ at $A$. After 1 the detour starts in 0 and returns in 2, allowing the old first colour 1 of $W$. Its second colour 2 works after either first colour. If the walk ends immediately after the changed arc, its destination still agrees. Together with page 3 this proves equality of all four walk relations.
+
+\lead{All $k$.}Use the same attachments. The four initial count pairs are $(0,0)$, $(h-1,(h-1)(h-2))$, $(h-2,1+(h-2)^2)$ and $(1,h-1)$. Restriction and lifting apply to all four. Thus with both edits the entire family of path kernels equals the walk kernels at every step. Adding the second edit after $U$ strictly increases reachability but reduces the count, since both components start strictly smaller and the update preserves this inequality.
+
+{\small\color{mute}Written proof and 48 finite checks. Lean verifies the abstract propagation of equality and disjointness. The two-edit graph construction is not formalised.}
+
+\page{Triangles and the fourth colour}
+\lead{Why three colours fail.}In a strongly connected loopless digraph, every arc belongs to a simple directed cycle. Take a simple return path from its head to its tail. If all such cycles are proper triangles, their three colours are pairwise distinct. With a common palette of three the other two arcs force the colour of the third. No single-arc recolouring can preserve properness.
+
+\sub{A fourth colour suffices}
+Use vertices $0,\ldots,10$. Change only $3\to1$ from 1 to 3. Each entry below is an ordered pair, with the colour shown at left.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Colour & Arcs before editing\\\midrule
+0 & $(0,5),(1,8),(3,2),(7,3),(9,0),(6,10)$\\
+1 & $(0,4),(0,7),(3,1),(5,3),(10,5)$\\
+2 & $(2,5),(3,0),(4,9),(8,3),(5,6)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The six directed triangles are $(0,5,3),(0,4,9),(0,7,3),(1,8,3),(2,5,3),(5,6,10)$. All are proper in both colourings. Removing the three cycles attached only at $0,3,5$ leaves a core where a cycle through 0 must return from 3, and without 0 the only cycle is $(2,5,3)$. Its outer order is $0,7,3,2,5$ with chords $03,35$. Reinsert each petal next to its root. The graph is strongly connected and outerplanar with treewidth two and girth three.
+
+\lead{Finite classification.}The starting count is zero. The edit gains exactly $\{2,5\}\times\{1,8\}$ and loses nothing. The four kernels choose one member of $\{1,8\}$ and one of $\{6,10\}$. The only destinations of 6 are 5 and 10, and those of 10 are 5 and 6.
+
+\lead{Iteration.}Start at $v=6$ with incoming colour 2 and outgoing colour $b=0$. Attach $v\to x\to y\to v$ with colours $2,1-b,b$. Replace $(v,b)$ by $(x,1-b)$. The triangle is proper, both crossing turns are blocked, and the old witness 10 is succeeded by $y$. The argument on page 1 applies at each step. The four gains persist. On $11+2k$ vertices there are zero kernels before recolouring. The edited pair starts at $(2,2)$ and updates by $(a,b)\mapsto(b,a+b)$. Counts are $4,6,10,16,\ldots$, or $2F_{k+3}$ with $F_0=0,F_1=1$.
+
+\lead{Walk consequence.}To restore a blocked turn into $3\to1$, insert $3,0,7,3$ in colours $2,1,0$ after arriving in 1. The old $3\to1$ in colour 1 can now precede $1\to8$ in 0. Thus walk reachability is unchanged. The triangle $(5,6,10)$ traps walks from 6 and 10. Routes to 5 and their suffixes are $1,8,3,2,5$, $4,9,0,7,3,0,5$ and $6,10,5$. After arrival in 2, follow $5,3,0,5$ to return in 0. Everyone can thus reach each distinct member of this triangle. Its three singletons are precisely the walk kernels. The same attachment rule starts at $(1,2)$ and gives $F_{k+4}$ walk kernels, disjoint from the edited path kernels.
+
+{\small\color{mute}Lean checks rigidity and the whole triangle family, including its walk counts. See page 7 for the size distribution and comparison with earlier work.}
+
+\page{The 77-vertex example by size}
+\boxnote{\textbf{How often is a kernel as large as possible?} After one recolouring, $9\,437\,184$ kernels have size 22. The most common size is 19. The same graph had no PCP-kernel before the edit.}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.565cm,font=\small\sffamily]
+\node[anchor=east,text=jade] at (-.22,11.1){Size};
+\node[anchor=west,text=jade] at (0,11.1){Number of kernels};
+\node[anchor=east,text=jade] at (13.25,11.1){Exact count};
+\foreach \sz/\len/\cnt in {
+12/.000006/69,13/.000495/{5\,940},14/.012276/{147\,312},
+15/.13728/{1\,647\,360},16/.832832/{9\,993\,984},17/3.05184/{36\,622\,080},
+18/6.73792/{80\,855\,040},19/9.469952/{113\,639\,424},20/8.11008/{97\,320\,960},
+21/3.866624/{46\,399\,488},22/.786432/{9\,437\,184}}{
+\pgfmathtruncatemacro{\row}{22-\sz}
+\colorlet{bar}{jade}
+\ifnum\sz=22\colorlet{bar}{rust}\fi
+\ifnum\sz=19\colorlet{bar}{blue}\fi
+\node[anchor=east] at (-.22,\row){\sz};
+\fill[wash] (0,\row-.27) rectangle (10,\row+.27);
+\fill[bar] (0,\row-.27) rectangle (\len,\row+.27);
+\node[anchor=east,text=bar] at (13.25,\row){$\cnt$};}
+\foreach \xx/\nm in {0/0,2.5/30,5/60,7.5/90,10/120}{
+\draw[mute!40] (\xx,-.53)--(\xx,10.53);
+\node[below,font=\footnotesize\sffamily,text=mute] at (\xx,-.59){\nm};}
+\node[below,font=\footnotesize\sffamily,text=mute] at (5,-1.35){Millions of kernels};
+\end{tikzpicture}
+
+{\small\color{mute}The scale is linear. At sizes 12 and 13 the bars are too narrow to see.}
+\end{center}
+
+\sub{How the formal proof counts each size}
+Write $j=k+2-|K|$ for the number of times the chosen set did not grow. Let $A_{k,j}$ and $B_{k,j}$ count kernels at this deficit that include and omit the next attachment vertex, respectively. Initially only $j=0$ occurs, with counts $h-1$ and $(h-1)m$ for $m=h-2$. When an attachment adds one vertex, $j$ stays fixed. Otherwise it increases by one. Therefore
+\[
+  A_{k+1,j}=B_{k,j},\qquad B_{k+1,j}=A_{k,j-1}+m B_{k,j},
+\]
+where negative subscripts contribute zero. With $D$ from page 2, Pascal's identity gives
+\[
+ A_{k,j}=(h-1)D(k,j),\qquad B_{k,j}=(h-1)D(k+1,j).
+\]
+Indeed, $D(r+2,j)=D(r,j-1)+mD(r+1,j)$ by distinguishing a paired first point from a single one. The two initial counts agree, so induction proves both identities. Their sum gives every bar above.
+
+\lead{Independent check.}The Python test constructs both coloured digraphs, searches simple paths and counts solutions of the independence and absorption constraints by size. It compares these counts with the formula only afterwards. Lean proves the general result in \code{Amp.Sizes.distribution} and the two endpoint counts here in \code{Amp.Sizes.census77}.
+\page{Why triangles give only four largest kernels}
+\boxnote{In the four-colour family of page 5, a single recolouring creates $2F_{k+3}$ path kernels. Exactly four have the largest possible size, $k+2$. For $k=20$ this gives 57,314 path kernels on 51 vertices. Only four contain 22 vertices. Both colourings have the same 46,368 walk kernels.}
+
+\sub{The four choices}
+At $k=0$ all four edited path kernels have two vertices. At each further step at most one vertex can be added. To reach size $k+2$, the vertex where the next triangle attaches must always be omitted. For $k\ge1$ this leaves two starting pairs, $\{1,10\}$ and $\{8,10\}$. At each step before the last, the next attachment vertex must stay free, forcing the other fresh vertex. The final triangle allows either fresh choice. Hence there are $2\cdot 1^{k-1}\cdot 2=4$ largest kernels.\done
+
+\begin{center}
+\begin{tikzpicture}[x=1.28cm,y=1cm,thick]
+\foreach \i in {0,1,2,3}{
+  \draw[mute] (2*\i,0)--(2*\i+1,1.03)--(2*\i+2,0)--cycle;
+}
+\foreach \i/\lab in {0/5,1/6,2/11,3/13,4/15}
+  \node[circle,draw=ink,fill=white,inner sep=1pt,minimum size=6mm,font=\sffamily\small] at (2*\i,0) {\lab};
+\foreach \i/\lab in {0/10,1/12,2/14,3/16}
+  \node[circle,draw=jade,fill=jade,text=white,inner sep=1pt,minimum size=6mm,font=\sffamily\small] at (2*\i+1,1.03) {\lab};
+\end{tikzpicture}
+
+{\small\color{mute}An auxiliary undirected chain at $k=3$. The green vertices form a walk kernel. Adding 1 or 8 to this set gives a largest edited path kernel. The last choice can also be 15 in place of 16.}
+\end{center}
+
+\sub{Connection with known counts}
+Form an undirected chain of $k+1$ triangles, starting with $\{5,6,10\}$ and adding the same two fresh vertices at each attachment. A \emph{maximal} independent set is one to which no vertex can be added. Each triangle contains a private vertex, so a maximal independent set must meet each triangle, and can meet it only once. Conversely, exactly one choice on every triangle gives independence and dominates all remaining vertices.
+
+It follows that the walk kernels are exactly these maximal independent sets. This holds for the first triangle by the starting classification. Attaching a triangle gives the same choices on both sides by restriction and lifting. The edited path kernels are precisely the sets obtained by taking such a set that omits 5 and adjoining one vertex from $\{1,8\}$. This too follows from the starting pairs and the identical extension rule. Equivalently the size formula on page 2 applies with $h=3$ and $m=1$.
+
+\lead{Earlier work.}Klamsakul et al., \href{https://arxiv.org/abs/2202.11294}{\emph{Maximal Independent Sets in Polygonal Cacti}} (2022), Theorems 1--2, give the size generating function and Fibonacci recurrence for the undirected chain. Their $t(k+1)$ gives our walk count. The coloured construction relates these choices to a single edit with four new reachable pairs and unchanged walk reachability.
+
+{\small\color{mute}\code{Tri.family} verifies both counts, the size distribution and the change in reachability for all $k$. The comparison with undirected chains is a written proof.}
+\end{document}

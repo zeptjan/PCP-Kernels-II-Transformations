@@ -1,0 +1,1543 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+ℹ [2/73] Built Chain (1.2s)
+info: Chain.lean:111:0: 'Chain.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Chain.lean:112:0: 'Chain.nextGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Chain.lean:113:0: 'Chain.lower' depends on axioms: [propext]
+info: Chain.lean:114:0: 'Chain.exponential' depends on axioms: [propext]
+✔ [3/73] Built Stretch (6.3s)
+✔ [4/73] Built Paths (1.9s)
+ℹ [5/73] Built Alternating (10s)
+info: Alternating.lean:212:0: 'Repair.finiteRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:213:0: 'Repair.bipPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:546:0: 'Family.family512' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:599:0: 'Family.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:600:0: 'Family.hasCycle' depends on axioms: [propext]
+info: Alternating.lean:601:0: 'Family.closure' depends on axioms: [propext, Quot.sound]
+info: Alternating.lean:609:0: 'Repair.bipartiteRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:632:0: 'Family.correspondence' depends on axioms: [propext]
+info: Alternating.lean:793:0: 'Seven.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:917:0: 'Seven.properUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:939:0: 'Seven.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:1144:0: 'Repair.restrictedSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:1145:0: 'Repair.restrictedSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:1146:0: 'Repair.repairedFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:1147:0: 'Repair.repairedThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:1447:0: 'Deletion.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:1448:0: 'Deletion.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Alternating.lean:1449:0: 'Deletion.exactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6/73] Built Pairs (2.1s)
+✔ [7/73] Built Counting (1.7s)
+✔ [8/73] Built Cycles (6.1s)
+✔ [9/73] Built Fibres (813ms)
+✔ [10/73] Built Shorten (1.0s)
+✔ [11/73] Built Stabilize (946ms)
+✔ [12/73] Built Formula (725ms)
+✔ [13/73] Built Proper (611ms)
+✔ [14/73] Built Criterion (440ms)
+✔ [15/73] Built Multi (704ms)
+✔ [16/73] Built Selections (1.1s)
+✔ [17/73] Built Blocks (1.1s)
+✔ [18/73] Built Products (847ms)
+ℹ [19/73] Built Bridge (832ms)
+info: Bridge.lean:63:0: 'QuotientFamily.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bridge.lean:64:0: 'QuotientFamily.fullFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bridge.lean:65:0: 'QuotientFamily.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [20/73] Built Palettes (747ms)
+✔ [21/73] Built Weights (997ms)
+✔ [22/73] Built Composition (545ms)
+✔ [23/73] Built Masks (455ms)
+✔ [24/73] Built Applications (442ms)
+✔ [25/73] Built Obstruction (796ms)
+✔ [26/73] Built Return (977ms)
+✔ [27/73] Built Chains (910ms)
+✔ [28/73] Built Links (1.7s)
+✔ [29/73] Built Bounds (1.8s)
+✔ [30/73] Built Family (860ms)
+✔ [31/73] Built CheckCycles (1.9s)
+✔ [32/73] Built Consequences (1.1s)
+✔ [33/73] Built Size (980ms)
+✔ [34/73] Built Edges (1.7s)
+✔ [35/73] Built Width (1.5s)
+✔ [36/73] Built Small (3.5s)
+✔ [37/73] Built Plane (1.5s)
+✔ [38/73] Built Girth (2.8s)
+✔ [39/73] Built Threshold (1.3s)
+✔ [40/73] Built Undirected (1.1s)
+✔ [41/73] Built Detour (1.4s)
+✔ [42/73] Built Recolour (1.0s)
+✔ [43/73] Built Restored (1.2s)
+✔ [44/73] Built Distances (3.2s)
+✔ [45/73] Built Feedback (858ms)
+✔ [46/73] Built Petals (2.1s)
+✔ [47/73] Built Sparse (1.3s)
+✔ [48/73] Built Exact (996ms)
+✔ [49/73] Built Ring (1.1s)
+✔ [50/73] Built ReachRing (1.2s)
+✔ [51/73] Built Census (905ms)
+✔ [52/73] Built Circuits (1.4s)
+✔ [53/73] Built Surface (1.1s)
+✔ [54/73] Built Delta (759ms)
+ℹ [55/73] Built Spectrum (43s)
+info: Spectrum.lean:71:0: 'Spectrum.computation' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+ℹ [56/73] Built Classification (1.9s)
+info: Classification.lean:263:0: 'Spectrum.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:264:0: 'Spectrum.shape_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:265:0: 'Spectrum.classification' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+ℹ [57/73] Built Recovery (946ms)
+info: Recovery.lean:111:0: 'Recovery.sameRelation' depends on axioms: [propext, Quot.sound]
+info: Recovery.lean:112:0: 'Recovery.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Recovery.lean:113:0: 'Recovery.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Recovery.lean:114:0: 'Recovery.sevens' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Recovery.lean:115:0: 'Recovery.shape_inj' depends on axioms: [propext]
+info: Recovery.lean:116:0: 'Recovery.eights' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [58/73] Built Seed (8.2s)
+✔ [59/73] Built Local (640ms)
+ℹ [60/73] Built Amplification (729ms)
+info: Amplification.lean:140:0: 'Amp.exponentialEdit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [61/73] Built Results (891ms)
+info: Results.lean:58:0: 'Amp.exactDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Results.lean:59:0: 'Amp.recurrence' depends on axioms: [propext, Quot.sound]
+info: Results.lean:60:0: 'Amp.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Results.lean:61:0: 'Amp.example77' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [62/73] Built Paper2Exact (1.8s)
+info: Paper2Exact.lean:71:0: 'Amp.totalIsPaperT' depends on axioms: [propext, Quot.sound]
+info: Paper2Exact.lean:72:0: 'Amp.localityDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Paper2Exact.lean:73:0: 'Amp.paperExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [63/73] Built WalkEdit (2.1s)
+info: WalkEdit.lean:247:0: 'Amp.DetourEdit.walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: WalkEdit.lean:248:0: 'Amp.DetourEdit.kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: WalkEdit.lean:249:0: 'Amp.exponentialWalkStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: WalkEdit.lean:250:0: 'Amp.stable77' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [64/73] Built Stronger (2.2s)
+info: Stronger.lean:143:0: 'PeerReview.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Stronger.lean:144:0: 'PeerReview.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Stronger.lean:145:0: 'PeerReview.exactParity' depends on axioms: [propext, Quot.sound]
+info: Stronger.lean:146:0: 'PeerReview.disjointGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Stronger.lean:147:0: 'PeerReview.guardSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Stronger.lean:148:0: 'PeerReview.exactRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [65/73] Built WalkCount (1.5s)
+info: WalkCount.lean:284:0: 'Amp.initialKernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: WalkCount.lean:285:0: 'Amp.walkRecurrence' depends on axioms: [propext, Quot.sound]
+info: WalkCount.lean:286:0: 'Amp.exactBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: WalkCount.lean:287:0: 'Amp.both77' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [66/73] Built ExtensionLaw (545ms)
+info: ExtensionLaw.lean:117:0: 'ExtensionLaw.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExtensionLaw.lean:118:0: 'ExtensionLaw.safeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExtensionLaw.lean:119:0: 'ExtensionLaw.preserveEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExtensionLaw.lean:120:0: 'ExtensionLaw.preserveDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExtensionLaw.lean:121:0: 'ExtensionLaw.betterBound' depends on axioms: [propext]
+info: ExtensionLaw.lean:122:0: 'ExtensionLaw.triangleNumbers' does not depend on any axioms
+ℹ [67/73] Built AttachmentCount (767ms)
+info: AttachmentCount.lean:79:0: 'Amp.Attach.zeroIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AttachmentCount.lean:80:0: 'Amp.Attach.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [68/73] Built Distribution (2.4s)
+info: Distribution.lean:327:0: 'Amp.Sizes.layerStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Distribution.lean:328:0: 'Amp.Sizes.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Distribution.lean:329:0: 'Amp.Sizes.census77' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [69/73] Built TriangleSeed (11s)
+✔ [70/73] Built TriangleLists (7.5s)
+ℹ [71/73] Built TriangleFamily (3.5s)
+info: TriangleFamily.lean:368:0: 'Tri.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [72/73] Built Audit (6.7s)
+info: Audit.lean:17:0: 'Stretch.Blocks.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:18:0: 'Stretch.Blocks.two_block_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:19:0: 'Stretch.Blocks.complete_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:20:0: 'Stretch.Blocks.identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:21:0: 'Stretch.Blocks.mask_criterion' does not depend on any axioms
+info: Audit.lean:22:0: 'Stretch.Blocks.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:23:0: 'Stretch.Blocks.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:24:0: 'Stretch.Blocks.compose' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:25:0: 'Stretch.Blocks.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:26:0: 'Stretch.Blocks.preserve_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:27:0: 'Stretch.Blocks.unique_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:28:0: 'Stretch.Blocks.pcp_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:29:0: 'Stretch.Blocks.pcp_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:30:0: 'Stretch.Blocks.clone_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:31:0: 'Stretch.Blocks.clear_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:32:0: 'Stretch.Blocks.with_sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:33:0: 'Stretch.Blocks.unrestricted_clone_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:34:0: 'Stretch.Multi.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:35:0: 'Stretch.Multi.stable_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:36:0: 'Stretch.Multi.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:37:0: 'Stretch.Multi.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:38:0: 'Stretch.Multi.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:39:0: 'Stretch.Multi.count_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:40:0: 'Stretch.Multi.existence_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:41:0: 'Stretch.Multi.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:42:0: 'Stretch.Multi.direct_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:43:0: 'Stretch.Multi.original_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:44:0: 'Stretch.Multi.returns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:45:0: 'Stretch.Multi.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:46:0: 'Stretch.Multi.general_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:47:0: 'Stretch.Multi.local_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:48:0: 'Stretch.Multi.arbitrary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:49:0: 'Stretch.Obstruction.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:50:0: 'Stretch.Obstruction.no_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:51:0: 'Stretch.Six.palette' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:52:0: 'Stretch.Six.cycle_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:53:0: 'Stretch.Six.bound' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:54:0: 'Stretch.Six.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:55:0: 'Stretch.Six.noKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:56:0: 'Stretch.Six.allLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:57:0: 'Stretch.Six.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:58:0: 'Stretch.Six.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:59:0: 'Stretch.Six.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:60:0: 'Stretch.Six.evenBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:61:0: 'Stretch.Six.hasCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:62:0: 'Stretch.Six.walkKernel' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:63:0: 'Stretch.Six.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:64:0: 'Stretch.Six.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:65:0: 'Stretch.Six.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:66:0: 'Stretch.Six.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:67:0: 'Stretch.Six.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:68:0: 'Stretch.Six.noLoop' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:69:0: 'Stretch.Six.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:70:0: 'Stretch.Six.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:71:0: 'Stretch.Six.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:72:0: 'Stretch.Six.detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:73:0: 'Stretch.Six.intoC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:74:0: 'Stretch.Six.sharpRepeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:75:0: 'Stretch.Six.missesC' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:76:0: 'Stretch.Six.lowerStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:77:0: 'Stretch.Six.distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:78:0: 'Stretch.Six.edges_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:79:0: 'Stretch.Six.arcCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:80:0: 'Stretch.Six.widthTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:81:0: 'Stretch.Six.girthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:82:0: 'Stretch.Six.corePetal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:83:0: 'Stretch.Six.exactGirth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:84:0: 'Stretch.Six.lowerNeighbour' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:85:0: 'Stretch.Six.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:86:0: 'Stretch.Six.noModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:87:0: 'Stretch.Six.planarCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:88:0: 'Stretch.Six.widthOneKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:89:0: 'Stretch.Six.oneArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:90:0: 'Stretch.Six.increased' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:91:0: 'Stretch.Six.changedGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:92:0: 'Stretch.Six.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:93:0: 'Stretch.Six.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:94:0: 'Stretch.Six.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:95:0: 'Stretch.Six.petalHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:96:0: 'Stretch.Six.threeNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:97:0: 'Stretch.Six.threeEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:98:0: 'Stretch.Six.feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:99:0: 'Stretch.Six.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:100:0: 'Stretch.Six.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:101:0: 'Stretch.Six.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:102:0: 'Stretch.Six.throughRange' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:103:0: 'Stretch.Six.ontoAnyR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:104:0: 'Stretch.Six.around' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:105:0: 'Stretch.Six.reachR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:106:0: 'Stretch.Six.eachPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:107:0: 'Stretch.Six.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:108:0: 'Stretch.Six.uniqueChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:109:0: 'Stretch.Six.exactChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:111:0: 'Amp.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:112:0: 'Amp.countStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:113:0: 'Amp.keepGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:114:0: 'Amp.keepLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:115:0: 'Amp.stepCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:116:0: 'Amp.keepWidth' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:117:0: 'Amp.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:118:0: 'Amp.seedGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:119:0: 'Amp.seedTally' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:120:0: 'Amp.keepLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:121:0: 'Amp.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:122:0: 'Amp.exponentialEdit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:123:0: 'Amp.exactDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:124:0: 'Amp.recurrence' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:125:0: 'Amp.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:126:0: 'Amp.example77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:128:0: 'ExtensionLaw.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:129:0: 'ExtensionLaw.safeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:130:0: 'ExtensionLaw.preserveEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:131:0: 'ExtensionLaw.preserveDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:132:0: 'ExtensionLaw.betterBound' depends on axioms: [propext]
+info: Audit.lean:133:0: 'ExtensionLaw.triangleNumbers' does not depend on any axioms
+info: Audit.lean:134:0: 'PeerReview.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:135:0: 'PeerReview.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:136:0: 'PeerReview.exactParity' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:137:0: 'PeerReview.disjointGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:138:0: 'PeerReview.guardSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:139:0: 'PeerReview.exactRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:140:0: 'Amp.totalIsPaperT' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:141:0: 'Amp.localityDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:142:0: 'Amp.paperExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:143:0: 'Amp.DetourEdit.walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:144:0: 'Amp.DetourEdit.kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:145:0: 'Amp.exponentialWalkStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:146:0: 'Amp.stable77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:147:0: 'Amp.initialKernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:148:0: 'Amp.walkRecurrence' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:149:0: 'Amp.exactBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:150:0: 'Amp.both77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:152:0: 'Amp.Attach.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:153:0: 'Amp.Attach.zeroIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:154:0: 'Amp.Sizes.layerStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:155:0: 'Amp.Sizes.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:156:0: 'Amp.Sizes.census77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:157:0: 'Tri.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:158:0: 'Tri.Valid.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:159:0: 'Tri.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:160:0: 'Tri.walkTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:161:0: 'Tri.cycles' depends on axioms: [propext]
+info: Audit.lean:164:0: 'QuotientFamily.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:165:0: 'QuotientFamily.fullFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:166:0: 'QuotientFamily.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:167:0: 'Seven.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:168:0: 'Family.family512' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:169:0: 'Family.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:170:0: 'Repair.restrictedSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:171:0: 'Repair.restrictedSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:172:0: 'Repair.repairedThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:173:0: 'Repair.repairedFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:174:0: 'Deletion.exactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:175:0: 'Recovery.sameRelation' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:176:0: 'Recovery.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:177:0: 'Recovery.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:178:0: 'Recovery.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:179:0: 'Recovery.sevens' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:180:0: 'Recovery.shape_inj' depends on axioms: [propext]
+info: Audit.lean:181:0: 'Recovery.eights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:182:0: 'Spectrum.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:183:0: 'Spectrum.shape_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:184:0: 'Spectrum.computation' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+info: Audit.lean:185:0: 'Spectrum.classification' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Build completed successfully (73 jobs).
+'Stretch.Blocks.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.two_block_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.complete_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.mask_criterion' does not depend on any axioms
+'Stretch.Blocks.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.compose' depends on axioms: [propext, Quot.sound]
+'Stretch.Blocks.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.preserve_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.unique_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.pcp_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.pcp_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.clone_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.clear_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.with_sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Blocks.unrestricted_clone_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.stable_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.count_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.existence_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.direct_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.original_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.returns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.general_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.local_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Multi.arbitrary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Obstruction.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Obstruction.no_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.palette' depends on axioms: [propext, Quot.sound]
+'Stretch.Six.cycle_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.bound' depends on axioms: [propext, Quot.sound]
+'Stretch.Six.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.noKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.allLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.evenBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.hasCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.walkKernel' depends on axioms: [propext, Quot.sound]
+'Stretch.Six.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.noLoop' depends on axioms: [propext, Quot.sound]
+'Stretch.Six.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.intoC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.sharpRepeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.missesC' depends on axioms: [propext, Quot.sound]
+'Stretch.Six.lowerStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.edges_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.arcCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.widthTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.girthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.corePetal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.exactGirth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.lowerNeighbour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.noModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.planarCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.widthOneKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.oneArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.increased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.changedGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.petalHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.threeNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.threeEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.throughRange' depends on axioms: [propext, Quot.sound]
+'Stretch.Six.ontoAnyR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.around' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.reachR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.eachPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.uniqueChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Six.exactChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.countStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.keepGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.keepLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.stepCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.keepWidth' depends on axioms: [propext, Quot.sound]
+'Amp.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.seedGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.seedTally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.keepLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.exponentialEdit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.exactDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.recurrence' depends on axioms: [propext, Quot.sound]
+'Amp.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.example77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtensionLaw.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtensionLaw.safeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtensionLaw.preserveEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtensionLaw.preserveDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtensionLaw.betterBound' depends on axioms: [propext]
+'ExtensionLaw.triangleNumbers' does not depend on any axioms
+'PeerReview.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeerReview.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeerReview.exactParity' depends on axioms: [propext, Quot.sound]
+'PeerReview.disjointGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeerReview.guardSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeerReview.exactRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.totalIsPaperT' depends on axioms: [propext, Quot.sound]
+'Amp.localityDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.paperExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.DetourEdit.walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.DetourEdit.kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.exponentialWalkStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.stable77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.initialKernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.walkRecurrence' depends on axioms: [propext, Quot.sound]
+'Amp.exactBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.both77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.Attach.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.Attach.zeroIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.Sizes.layerStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.Sizes.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amp.Sizes.census77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.Valid.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.walkTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.cycles' depends on axioms: [propext]
+'QuotientFamily.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientFamily.fullFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientFamily.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.family512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.restrictedSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.restrictedSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.repairedThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.repairedFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.exactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.sameRelation' depends on axioms: [propext, Quot.sound]
+'Recovery.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.sevens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.shape_inj' depends on axioms: [propext]
+'Recovery.eights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectrum.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectrum.shape_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectrum.computation' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'Spectrum.classification' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Stage8 Checks/chain.py
+h=4 k=0 n=17 changed_pairs=15 before=0 after=9 including=3 omitting=6
+h=4 k=1 n=20 changed_pairs=15 before=0 after=21 including=6 omitting=15
+h=4 k=2 n=23 changed_pairs=15 before=0 after=51 including=15 omitting=36
+h=4 k=3 n=26 changed_pairs=15 before=0 after=123 including=36 omitting=87
+h=4 k=4 n=29 changed_pairs=15 before=0 after=297 including=87 omitting=210
+h=4 k=5 n=32 changed_pairs=15 before=0 after=717 including=210 omitting=507
+h=4 k=6 n=35 changed_pairs=15 before=0 after=1731 including=507 omitting=1224
+h=4 k=7 n=38 changed_pairs=15 before=0 after=4179 including=1224 omitting=2955
+h=4 k=8 n=41 changed_pairs=15 before=0 after=10089 including=2955 omitting=7134
+h=5 k=0 n=23 changed_pairs=28 before=0 after=16 including=4 omitting=12
+h=5 k=1 n=27 changed_pairs=28 before=0 after=52 including=12 omitting=40
+h=5 k=2 n=31 changed_pairs=28 before=0 after=172 including=40 omitting=132
+h=5 k=3 n=35 changed_pairs=28 before=0 after=568 including=132 omitting=436
+h=5 k=4 n=39 changed_pairs=28 before=0 after=1876 including=436 omitting=1440
+h=6 k=0 n=29 changed_pairs=45 before=0 after=25 including=5 omitting=20
+h=6 k=1 n=34 changed_pairs=45 before=0 after=105 including=20 omitting=85
+h=6 k=2 n=39 changed_pairs=45 before=0 after=445 including=85 omitting=360
+h=6 k=3 n=44 changed_pairs=45 before=0 after=1885 including=360 omitting=1525
+h=6 k=4 n=49 changed_pairs=45 before=0 after=7985 including=1525 omitting=6460
+h=7 k=0 n=35 changed_pairs=66 before=0 after=36 including=6 omitting=30
+h=7 k=1 n=41 changed_pairs=66 before=0 after=186 including=30 omitting=156
+h=7 k=2 n=47 changed_pairs=66 before=0 after=966 including=156 omitting=810
+h=7 k=3 n=53 changed_pairs=66 before=0 after=5016 including=810 omitting=4206
+h=8 k=0 n=41 changed_pairs=91 before=0 after=49 including=7 omitting=42
+h=8 k=1 n=48 changed_pairs=91 before=0 after=301 including=42 omitting=259
+h=8 k=2 n=55 changed_pairs=91 before=0 after=1855 including=259 omitting=1596
+h=8 k=3 n=62 changed_pairs=91 before=0 after=11431 including=1596 omitting=9835
+Stage8 Checks/test.py
+Relation pairs, uniform rows, exact laws, false positives without rows: 262144 65536 2046 1282
+Original graphs, clone assignments, cycle equivalence checks: 4112 69776 5970
+Stage8 Checks/family.py
+h, vertices, arcs, directed cycles, undirected girth, quotient kernels: 4 17 22 6 4 0
+{'A': 'BCPQRTUW', 'B': 'ACPQRTUW', 'C': 'ABPRTUW', 'P': 'ABQT', 'Q': 'BCU', 'R': 'C', 'T': 'ABCPQRW', 'U': 'ABCPTW', 'W': 'ABCPRTU'}
+h, vertices, arcs, directed cycles, undirected girth, quotient kernels: 5 23 28 6 5 0
+h, vertices, arcs, directed cycles, undirected girth, quotient kernels: 6 29 34 6 6 0
+h, vertices, arcs, directed cycles, undirected girth, quotient kernels: 7 35 40 6 7 0
+h, vertices, arcs, directed cycles, undirected girth, quotient kernels: 8 41 46 6 8 0
+h, vertices, arcs, directed cycles, undirected girth, quotient kernels: 9 47 52 6 9 0
+h, vertices, arcs, directed cycles, undirected girth, quotient kernels: 10 53 58 6 10 0
+h, vertices, arcs, directed cycles, undirected girth, quotient kernels: 12 65 70 6 12 0
+h, vertices, arcs, directed cycles, undirected girth, quotient kernels: 20 113 118 6 20 0
+h, vertices, arcs, directed cycles, undirected girth, quotient kernels: 40 233 238 6 40 0
+Stage8 Checks/direct.py
+h=4, direct test of 131072 subsets of all 17 vertices, 0 path kernels
+h=4, every other vertex reaches C by a proper walk, 3 fail by simple paths
+h=5, every other vertex reaches C by a proper walk, 4 fail by simple paths
+h=6, every other vertex reaches C by a proper walk, 5 fail by simple paths
+h=7, every other vertex reaches C by a proper walk, 6 fail by simple paths
+h=8, every other vertex reaches C by a proper walk, 7 fail by simple paths
+h=9, every other vertex reaches C by a proper walk, 8 fail by simple paths
+h=10, every other vertex reaches C by a proper walk, 9 fail by simple paths
+h=12, every other vertex reaches C by a proper walk, 11 fail by simple paths
+h=20, every other vertex reaches C by a proper walk, 19 fail by simple paths
+h=40, every other vertex reaches C by a proper walk, 39 fail by simple paths
+Stage8 Checks/additional.py
+h=4 n=17 faces=7 distances=3,7 all checks passed
+  Induced subgraphs checked: 834
+h=5 n=23 faces=7 distances=4,9 all checks passed
+  Induced subgraphs checked: 10903
+h=6 n=29 faces=7 distances=5,11 all checks passed
+  Induced subgraphs checked: 146596
+h=7 n=35 faces=7 distances=6,13 all checks passed
+h=8 n=41 faces=7 distances=7,15 all checks passed
+h=9 n=47 faces=7 distances=8,17 all checks passed
+h=10 n=53 faces=7 distances=9,19 all checks passed
+h=12 n=65 faces=7 distances=11,23 all checks passed
+h=20 n=113 faces=7 distances=19,39 all checks passed
+h=40 n=233 faces=7 distances=39,79 all checks passed
+h=100 n=593 faces=7 distances=99,199 all checks passed
+Stage8 Checks/three.py
+h=4 n=17 mean degree=44/17 edit=14->2 kernel=(3,9) passed
+h=5 n=23 mean degree=56/23 edit=18->2 kernel=(3,11) passed
+h=6 n=29 mean degree=68/29 edit=22->2 kernel=(3,13) passed
+h=7 n=35 mean degree=16/7 edit=26->2 kernel=(3,15) passed
+h=8 n=41 mean degree=92/41 edit=30->2 kernel=(3,17) passed
+h=9 n=47 mean degree=104/47 edit=34->2 kernel=(3,19) passed
+h=10 n=53 mean degree=116/53 edit=38->2 kernel=(3,21) passed
+h=12 n=65 mean degree=28/13 edit=46->2 kernel=(3,25) passed
+h=20 n=113 mean degree=236/113 edit=78->2 kernel=(3,41) passed
+h=40 n=233 mean degree=476/233 edit=158->2 kernel=(3,81) passed
+h=100 n=593 mean degree=1196/593 edit=398->2 kernel=(3,201) passed
+Stage8 Checks/exact.py
+h=4  n=17  kernels 0 -> 9
+h=5  n=23  kernels 0 -> 16
+h=6  n=29  kernels 0 -> 25
+h=7  n=35  kernels 0 -> 36
+h=8  n=41  kernels 0 -> 49
+h=9  n=47  kernels 0 -> 64
+h=10  n=53  kernels 0 -> 81
+h=12  n=65  kernels 0 -> 121
+h=20  n=113  kernels 0 -> 361
+h=40  n=233  kernels 0 -> 1521
+h=100  n=593  kernels 0 -> 9801
+Stage8 Checks/walks.py
+4 0 17 walk kernels 4 same sets, path counts 0 9 common 0
+4 1 20 walk kernels 10 same sets, path counts 0 21 common 0
+4 2 23 walk kernels 24 same sets, path counts 0 51 common 0
+4 3 26 walk kernels 58 same sets, path counts 0 123 common 0
+4 4 29 walk kernels 140 same sets, path counts 0 297 common 0
+4 5 32 walk kernels 338 same sets, path counts 0 717 common 0
+4 6 35 walk kernels 816 same sets, path counts 0 1731 common 0
+4 7 38 walk kernels 1970 same sets, path counts 0 4179 common 0
+4 8 41 walk kernels 4756 same sets, path counts 0 10089 common 0
+5 0 23 walk kernels 5 same sets, path counts 0 16 common 0
+5 1 27 walk kernels 17 same sets, path counts 0 52 common 0
+5 2 31 walk kernels 56 same sets, path counts 0 172 common 0
+5 3 35 walk kernels 185 same sets, path counts 0 568 common 0
+5 4 39 walk kernels 611 same sets, path counts 0 1876 common 0
+6 0 29 walk kernels 6 same sets, path counts 0 25 common 0
+6 1 34 walk kernels 26 same sets, path counts 0 105 common 0
+6 2 39 walk kernels 110 same sets, path counts 0 445 common 0
+6 3 44 walk kernels 466 same sets, path counts 0 1885 common 0
+6 4 49 walk kernels 1974 same sets, path counts 0 7985 common 0
+7 0 35 walk kernels 7 same sets, path counts 0 36 common 0
+7 1 41 walk kernels 37 same sets, path counts 0 186 common 0
+7 2 47 walk kernels 192 same sets, path counts 0 966 common 0
+7 3 53 walk kernels 997 same sets, path counts 0 5016 common 0
+8 0 41 walk kernels 8 same sets, path counts 0 49 common 0
+8 1 48 walk kernels 50 same sets, path counts 0 301 common 0
+8 2 55 walk kernels 308 same sets, path counts 0 1855 common 0
+8 3 62 walk kernels 1898 same sets, path counts 0 11431 common 0
+4 0 17 same positive walk relation
+4 20 77 same positive walk relation
+4 40 137 same positive walk relation
+9 0 47 same positive walk relation
+9 10 127 same positive walk relation
+9 20 207 same positive walk relation
+12 0 65 same positive walk relation
+12 10 175 same positive walk relation
+12 20 285 same positive walk relation
+20 0 113 same positive walk relation
+20 5 208 same positive walk relation
+20 10 303 same positive walk relation
+50 0 293 same positive walk relation
+50 4 489 same positive walk relation
+50 8 685 same positive walk relation
+✔ [2/12] Built CorePCP (2.2s)
+✔ [3/12] Built Meaning (685ms)
+✔ [4/12] Built Stretch (5.3s)
+✔ [5/12] Built Nine (2.6s)
+✔ [6/12] Built Paths (976ms)
+✔ [7/12] Built Pairs (1.1s)
+✔ [8/12] Built Counting (910ms)
+✔ [9/12] Built Cycles (3.7s)
+✔ [10/12] Built Consequences (554ms)
+ℹ [11/12] Built Audit (603ms)
+info: Audit.lean:5:0: Stretch.Pairs.count_joined {V : Type} (L : Listing V) (G : Stretch.Graph V) (a b : V → Nat) :
+  countK (joinedList L G) (Joined G a b) = (List.map (fun T => countK L (Cut G a T)) (subsets (sinks L G).items)).sum
+info: Audit.lean:6:0: Stretch.Pairs.spare_colour {V : Type} (L : Listing V) (G : Stretch.Graph V) (a b : V → Nat)
+  (spare : ∀ (x y : V) (c : Nat), G x y c → Terminal G y → c ≠ a y) :
+  countK (joinedList L G) (Joined G a b) = 2 ^ (sinks L G).items.length * countK L G
+info: Audit.lean:7:0: Stretch.Pairs.good_iff {V : Type} (G : Stretch.Graph V) (a b : V → Nat) :
+  Stretch.Good (Joined G a b) Stretch.PC ↔ Stretch.Good G Stretch.PC ∧ ∀ (s : Sink G), a s.val ≠ b s.val
+info: Audit.lean:8:0: PCP.Stage6.witness :
+  PCP.Counterexample PCP.Stage6.nine ∧
+    (∀ (i : PCP.V 9), PCP.Stage6.nine i i = none) ∧
+      (∀ (i j : PCP.V 9), Option.all (fun x => decide (x < 3)) (PCP.Stage6.nine i j) = true) ∧
+        ∀ (i : PCP.V 9), ∃ j, PCP.arc PCP.Stage6.nine i j = true
+info: Audit.lean:9:0: 'Stretch.Pairs.cut_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:10:0: 'Stretch.Pairs.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:11:0: 'Stretch.Pairs.exchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:12:0: 'Stretch.Pairs.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:13:0: 'Stretch.Pairs.no_sinks' does not depend on any axioms
+info: Audit.lean:14:0: 'Stretch.Pairs.one_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:15:0: 'Stretch.Pairs.kernel_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:16:0: 'Stretch.Pairs.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:17:0: 'Stretch.Pairs.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:18:0: 'Stretch.Pairs.redo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:19:0: 'Stretch.Pairs.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:20:0: 'Stretch.Pairs.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:21:0: 'Stretch.Pairs.listing_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:22:0: 'Stretch.Pairs.subsets_length' depends on axioms: [propext]
+info: Audit.lean:23:0: 'Stretch.Pairs.block_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:24:0: 'Stretch.Pairs.count_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:25:0: 'Stretch.Pairs.count_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:26:0: 'Stretch.Pairs.spare_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:27:0: 'Stretch.Pairs.good_iff' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:28:0: 'PCP.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:29:0: 'PCP.cycles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:30:0: 'PCP.kernel_iff' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:31:0: 'PCP.Stage6.witness' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:32:0: 'PCP.Stage6.no_candidate' depends on axioms: [propext, Quot.sound]
+Build completed successfully (12 jobs).
+Stretch.Pairs.count_joined {V : Type} (L : Listing V) (G : Stretch.Graph V) (a b : V → Nat) :
+  countK (joinedList L G) (Joined G a b) = (List.map (fun T => countK L (Cut G a T)) (subsets (sinks L G).items)).sum
+Stretch.Pairs.spare_colour {V : Type} (L : Listing V) (G : Stretch.Graph V) (a b : V → Nat)
+  (spare : ∀ (x y : V) (c : Nat), G x y c → Terminal G y → c ≠ a y) :
+  countK (joinedList L G) (Joined G a b) = 2 ^ (sinks L G).items.length * countK L G
+Stretch.Pairs.good_iff {V : Type} (G : Stretch.Graph V) (a b : V → Nat) :
+  Stretch.Good (Joined G a b) Stretch.PC ↔ Stretch.Good G Stretch.PC ∧ ∀ (s : Sink G), a s.val ≠ b s.val
+PCP.Stage6.witness :
+  PCP.Counterexample PCP.Stage6.nine ∧
+    (∀ (i : PCP.V 9), PCP.Stage6.nine i i = none) ∧
+      (∀ (i j : PCP.V 9), Option.all (fun x => decide (x < 3)) (PCP.Stage6.nine i j) = true) ∧
+        ∀ (i : PCP.V 9), ∃ j, PCP.arc PCP.Stage6.nine i j = true
+'Stretch.Pairs.cut_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.exchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.no_sinks' does not depend on any axioms
+'Stretch.Pairs.one_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.kernel_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.redo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.listing_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.subsets_length' depends on axioms: [propext]
+'Stretch.Pairs.block_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.count_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.count_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.spare_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Pairs.good_iff' depends on axioms: [propext, Quot.sound]
+'PCP.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.cycles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.kernel_iff' depends on axioms: [propext, Quot.sound]
+'PCP.Stage6.witness' depends on axioms: [propext, Quot.sound]
+'PCP.Stage6.no_candidate' depends on axioms: [propext, Quot.sound]
+Stage6-Lean Checks/match_nine.py
+Lean and JSON agree on all 15 arcs.
+6 proper simple directed cycles, 512 subsets tested, 0 kernels.
+Stage6-Lean Checks/test_sink_pairs.py
+729 graphs with sinks, 2487 assignments tested
+8 vertices, exit colour 0 terms [0, 0] kernels []
+8 vertices, exit colour 1 terms [0, 0] kernels []
+8 vertices, exit colour 2 terms [0, 1] kernels [[3, 8]]
+10 vertices, exit colour 0 terms [0, 0] kernels []
+10 vertices, exit colour 1 terms [0, 0] kernels []
+10 vertices, exit colour 2 terms [0, 1] kernels [[3, 10]]
+✔ [2/7] Built CorePCP (1.0s)
+✔ [3/7] Built Meaning (498ms)
+✔ [4/7] Built Strong (11s)
+ℹ [5/7] Built Triangle (16s)
+info: Triangle.lean:72:0: 'TriangleReview.rescue' depends on axioms: [propext]
+info: Triangle.lean:73:0: 'TriangleReview.sameArcs' depends on axioms: [propext]
+info: Triangle.lean:74:0: 'TriangleReview.good' depends on axioms: [propext]
+info: Triangle.lean:75:0: 'TriangleReview.exactGrid' depends on axioms: [propext]
+info: Triangle.lean:76:0: 'TriangleReview.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Triangle.lean:77:0: 'TriangleReview.portRows' depends on axioms: [propext]
+ℹ [6/7] Built Audit (610ms)
+info: Audit.lean:4:0: def PCP.Stage7.Stage7Graph : {n : Nat} → PCP.Graph n → Prop :=
+fun {n} g =>
+  0 < n ∧
+    (∀ (i : PCP.V n), g i i = none) ∧
+      (∀ (i j : PCP.V n), Option.all (fun x => decide (x < 3)) (g i j) = true) ∧
+        (∀ (i : PCP.V n), ∃ j, PCP.arc g i j = true) ∧ Strong g ∧ PCP.Counterexample g
+info: Audit.lean:5:0: def PCP.Stage7.Strong : {n : Nat} → PCP.Graph n → Prop :=
+fun {n} g =>
+  ∀ (u v : PCP.V n), u ≠ v → ∃ p, p.Nodup ∧ PCP.linked (PCP.arc g) p = true ∧ p.head? = some u ∧ p.getLast? = some v
+info: Audit.lean:6:0: def PCP.Counterexample : {n : Nat} → PCP.Graph n → Prop :=
+fun {n} g => PCP.cycles g = true ∧ ¬∃ s, PCP.IsKernel g s
+info: Audit.lean:7:0: PCP.Stage7.eight_witness : Stage7Graph eight
+info: Audit.lean:8:0: PCP.Stage7.eleven_witness : Stage7Graph eleven ∧ Oriented eleven
+info: Audit.lean:9:0: PCP.Stage7.only_triangles (x y : PCP.V 11) (t : List (PCP.V 11)) (d : (x :: y :: t).Nodup)
+  (l : PCP.linked (PCP.arc eleven) (x :: y :: t) = true) (r : PCP.arc eleven (t.getLast?.getD y) x = true) :
+  (x :: y :: t).length = 3
+info: Audit.lean:10:0: PCP.Stage7.four_colour_comparison :
+  Strong sevenFour ∧
+    PCP.Counterexample sevenFour ∧
+      (∀ (i : PCP.V 7), sevenFour i i = none) ∧
+        (∀ (i j : PCP.V 7), Option.all (fun x => decide (x < 4)) (sevenFour i j) = true) ∧ sevenFour 0 5 = some 3
+info: Audit.lean:11:0: 'PCP.directed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:12:0: 'PCP.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:13:0: 'PCP.kernel_iff' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:14:0: 'PCP.cycles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:15:0: 'PCP.check_sound' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:16:0: 'PCP.Stage7.strong_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:17:0: 'PCP.Stage7.eight_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:18:0: 'PCP.Stage7.six_stops' depends on axioms: [propext]
+info: Audit.lean:19:0: 'PCP.Stage7.no_candidate' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:20:0: 'PCP.Stage7.eleven_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:21:0: 'PCP.Stage7.only_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:22:0: 'PCP.Stage7.stage7_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:23:0: 'PCP.Stage7.four_colour_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:25:0: 'TriangleReview.rescue' depends on axioms: [propext]
+info: Audit.lean:26:0: 'TriangleReview.sameArcs' depends on axioms: [propext]
+info: Audit.lean:27:0: 'TriangleReview.good' depends on axioms: [propext]
+info: Audit.lean:28:0: 'TriangleReview.exactGrid' depends on axioms: [propext]
+info: Audit.lean:29:0: 'TriangleReview.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:30:0: 'TriangleReview.portRows' depends on axioms: [propext]
+Build completed successfully (7 jobs).
+def PCP.Stage7.Stage7Graph : {n : Nat} → PCP.Graph n → Prop :=
+fun {n} g =>
+  0 < n ∧
+    (∀ (i : PCP.V n), g i i = none) ∧
+      (∀ (i j : PCP.V n), Option.all (fun x => decide (x < 3)) (g i j) = true) ∧
+        (∀ (i : PCP.V n), ∃ j, PCP.arc g i j = true) ∧ Strong g ∧ PCP.Counterexample g
+def PCP.Stage7.Strong : {n : Nat} → PCP.Graph n → Prop :=
+fun {n} g =>
+  ∀ (u v : PCP.V n), u ≠ v → ∃ p, p.Nodup ∧ PCP.linked (PCP.arc g) p = true ∧ p.head? = some u ∧ p.getLast? = some v
+def PCP.Counterexample : {n : Nat} → PCP.Graph n → Prop :=
+fun {n} g => PCP.cycles g = true ∧ ¬∃ s, PCP.IsKernel g s
+PCP.Stage7.eight_witness : Stage7Graph eight
+PCP.Stage7.eleven_witness : Stage7Graph eleven ∧ Oriented eleven
+PCP.Stage7.only_triangles (x y : PCP.V 11) (t : List (PCP.V 11)) (d : (x :: y :: t).Nodup)
+  (l : PCP.linked (PCP.arc eleven) (x :: y :: t) = true) (r : PCP.arc eleven (t.getLast?.getD y) x = true) :
+  (x :: y :: t).length = 3
+PCP.Stage7.four_colour_comparison :
+  Strong sevenFour ∧
+    PCP.Counterexample sevenFour ∧
+      (∀ (i : PCP.V 7), sevenFour i i = none) ∧
+        (∀ (i j : PCP.V 7), Option.all (fun x => decide (x < 4)) (sevenFour i j) = true) ∧ sevenFour 0 5 = some 3
+'PCP.directed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.kernel_iff' depends on axioms: [propext, Quot.sound]
+'PCP.cycles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.check_sound' depends on axioms: [propext, Quot.sound]
+'PCP.Stage7.strong_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.Stage7.eight_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.Stage7.six_stops' depends on axioms: [propext]
+'PCP.Stage7.no_candidate' depends on axioms: [propext, Quot.sound]
+'PCP.Stage7.eleven_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.Stage7.only_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.Stage7.stage7_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.Stage7.four_colour_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReview.rescue' depends on axioms: [propext]
+'TriangleReview.sameArcs' depends on axioms: [propext]
+'TriangleReview.good' depends on axioms: [propext]
+'TriangleReview.exactGrid' depends on axioms: [propext]
+'TriangleReview.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleReview.portRows' depends on axioms: [propext]
+Stage7-Lean Checks/verify.py
+strong8.json 8 vertices, 13 arcs, 3 colours, 56 ordinary reaches, 6 cycles, 256 subsets, zero kernels
+ cycle [0, 3, 0] colours [0, 2]
+ cycle [0, 4, 0] colours [0, 1]
+ cycle [0, 7, 5, 3, 0] colours [1, 0, 1, 2]
+ cycle [1, 3, 1] colours [2, 1]
+ cycle [2, 5, 3, 2] colours [2, 1, 0]
+ cycle [5, 6, 5] colours [2, 1]
+ PCP 0 -> [1, 2, 3, 4, 5, 6, 7]
+ PCP 1 -> [2, 3, 5]
+ PCP 2 -> [0, 3, 4, 5, 7]
+ PCP 3 -> [0, 1, 2, 4, 5, 6, 7]
+ PCP 4 -> [0, 1, 3]
+ PCP 5 -> [0, 2, 3, 4, 6, 7]
+ PCP 6 -> [5]
+ PCP 7 -> [0, 2, 3, 4, 5, 6]
+ 2 through 5 copies of vertex 6 passed.
+
+strong11.json 11 vertices, 16 arcs, 3 colours, 110 ordinary reaches, 6 cycles, 2048 subsets, zero kernels
+ cycle [0, 5, 3, 0] colours [0, 1, 2]
+ cycle [0, 4, 9, 0] colours [1, 2, 0]
+ cycle [0, 7, 3, 0] colours [1, 0, 2]
+ cycle [1, 8, 3, 1] colours [0, 2, 1]
+ cycle [2, 5, 3, 2] colours [2, 1, 0]
+ cycle [5, 6, 10, 5] colours [2, 0, 1]
+ PCP 0 -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+ PCP 1 -> [2, 3, 5, 8]
+ PCP 2 -> [0, 3, 4, 5, 7, 9]
+ PCP 3 -> [0, 1, 2, 4, 5, 6, 7, 8, 9, 10]
+ PCP 4 -> [0, 1, 3, 7, 8, 9]
+ PCP 5 -> [0, 2, 3, 4, 6, 7, 9, 10]
+ PCP 6 -> [5, 10]
+ PCP 7 -> [0, 1, 3, 4, 5, 6, 8, 9, 10]
+ PCP 8 -> [1, 2, 3, 5]
+ PCP 9 -> [0, 1, 3, 4, 7, 8]
+ PCP 10 -> [5, 6]
+ 2 through 5 copies of vertex 6 passed.
+
+strong7-four.json 7 vertices, 12 arcs, 4 colours, 42 ordinary reaches, 6 cycles, 128 subsets, zero kernels
+ cycle [0, 3, 0] colours [0, 2]
+ cycle [0, 4, 0] colours [0, 3]
+ cycle [0, 5, 3, 0] colours [3, 1, 2]
+ cycle [1, 3, 1] colours [2, 1]
+ cycle [2, 5, 3, 2] colours [2, 1, 0]
+ cycle [5, 6, 5] colours [2, 1]
+ PCP 0 -> [1, 2, 3, 4, 5, 6]
+ PCP 1 -> [2, 3, 5]
+ PCP 2 -> [0, 3, 4, 5]
+ PCP 3 -> [0, 1, 2, 4, 5, 6]
+ PCP 4 -> [0, 1, 3]
+ PCP 5 -> [0, 2, 3, 4, 6]
+ PCP 6 -> [5]
+ 2 through 5 copies of vertex 6 passed.
+
+✔ [2/11] Built Stretch (3.8s)
+✔ [3/11] Built Paths (939ms)
+✔ [4/11] Built Pairs (862ms)
+✔ [5/11] Built Counting (904ms)
+✔ [6/11] Built Cycles (3.5s)
+✔ [7/11] Built Project (452ms)
+✔ [8/11] Built Lift (405ms)
+✔ [9/11] Built CloneCount (472ms)
+ℹ [10/11] Built Audit (400ms)
+info: Audit.lean:3:0: structure Stretch.Clone.Split {V W : Type} (G : Stretch.Graph V) (f : W → V) (v : V) : Prop
+number of parameters: 5
+fields:
+  Stretch.Clone.Split.onto : ∀ (t : V), ∃ x, f x = t
+  Stretch.Clone.Split.single : ∀ (x y : W), f x = f y → f x ≠ v → x = y
+  Stretch.Clone.Split.noLoop : ∀ (c : Nat), ¬G v v c
+  Stretch.Clone.Split.oneIn : ∀ (x y : V) (c d : Nat), G x v c → G y v d → x = y
+constructor:
+  Stretch.Clone.Split.mk {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (onto : ∀ (t : V), ∃ x, f x = t)
+    (single : ∀ (x y : W), f x = f y → f x ≠ v → x = y) (noLoop : ∀ (c : Nat), ¬G v v c)
+    (oneIn : ∀ (x y : V) (c d : Nat), G x v c → G y v d → x = y) : Split G f v
+info: Audit.lean:4:0: def Stretch.Clone.splitGraph : {V W : Type} → Stretch.Graph V → (W → V) → Stretch.Graph W :=
+fun {V W} G f x y c => G (f x) (f y) c
+info: Audit.lean:5:0: Stretch.Clone.project {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} {R : Stretch.Rule} (s : Split G f v)
+  {x z : W} (ne : f x ≠ f z) (h : Stretch.Reach (splitGraph G f) R x z) : Stretch.Reach G R (f x) (f z)
+info: Audit.lean:6:0: Stretch.Clone.good {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} {R : Stretch.Rule} (s : Split G f v)
+  (h : Stretch.Good G R) : Stretch.Good (splitGraph G f) R
+info: Audit.lean:7:0: Stretch.Clone.strong {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (st : Strong G)
+  (other : ∃ t, v ≠ t) : Strong (splitGraph G f)
+info: Audit.lean:8:0: Stretch.Clone.kernel_iff {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (st : Strong G)
+  (other : ∃ t, v ≠ t) (h : Stretch.Good G Stretch.PC) (J : W → Prop) :
+  Stretch.Kernel (splitGraph G f) Stretch.PC J ↔ Stretch.Kernel G Stretch.PC (imageK f J) ∧ AtMostOne f J
+info: Audit.lean:9:0: Stretch.Clone.count_clones {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (st : Strong G)
+  (other : ∃ t, v ≠ t) (h : Stretch.Good G Stretch.PC) (L : Stretch.Pairs.Listing V) (M : Stretch.Pairs.Listing W) :
+  Stretch.Pairs.countK M (splitGraph G f) =
+    omitting (Stretch.Pairs.kernels L G) v + (copies M f v).length * contain (Stretch.Pairs.kernels L G) v
+info: Audit.lean:10:0: Stretch.Clone.still_none {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (st : Strong G)
+  (other : ∃ t, v ≠ t) (h : Stretch.Good G Stretch.PC) (empty : ¬∃ K, Stretch.Kernel G Stretch.PC K) :
+  ¬∃ J, Stretch.Kernel (splitGraph G f) Stretch.PC J
+info: Audit.lean:11:0: 'Stretch.Clone.tail_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:12:0: 'Stretch.Clone.restart' depends on axioms: [propext]
+info: Audit.lean:13:0: 'Stretch.Clone.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:14:0: 'Stretch.Clone.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:15:0: 'Stretch.Clone.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:16:0: 'Stretch.Clone.same_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:17:0: 'Stretch.Clone.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:18:0: 'Stretch.Clone.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:19:0: 'Stretch.Clone.choices_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:20:0: 'Stretch.Clone.count_clones' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:21:0: 'Stretch.Clone.still_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:22:0: 'Stretch.Clone.circuit_projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (11 jobs).
+structure Stretch.Clone.Split {V W : Type} (G : Stretch.Graph V) (f : W → V) (v : V) : Prop
+number of parameters: 5
+fields:
+  Stretch.Clone.Split.onto : ∀ (t : V), ∃ x, f x = t
+  Stretch.Clone.Split.single : ∀ (x y : W), f x = f y → f x ≠ v → x = y
+  Stretch.Clone.Split.noLoop : ∀ (c : Nat), ¬G v v c
+  Stretch.Clone.Split.oneIn : ∀ (x y : V) (c d : Nat), G x v c → G y v d → x = y
+constructor:
+  Stretch.Clone.Split.mk {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (onto : ∀ (t : V), ∃ x, f x = t)
+    (single : ∀ (x y : W), f x = f y → f x ≠ v → x = y) (noLoop : ∀ (c : Nat), ¬G v v c)
+    (oneIn : ∀ (x y : V) (c d : Nat), G x v c → G y v d → x = y) : Split G f v
+def Stretch.Clone.splitGraph : {V W : Type} → Stretch.Graph V → (W → V) → Stretch.Graph W :=
+fun {V W} G f x y c => G (f x) (f y) c
+Stretch.Clone.project {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} {R : Stretch.Rule} (s : Split G f v)
+  {x z : W} (ne : f x ≠ f z) (h : Stretch.Reach (splitGraph G f) R x z) : Stretch.Reach G R (f x) (f z)
+Stretch.Clone.good {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} {R : Stretch.Rule} (s : Split G f v)
+  (h : Stretch.Good G R) : Stretch.Good (splitGraph G f) R
+Stretch.Clone.strong {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (st : Strong G)
+  (other : ∃ t, v ≠ t) : Strong (splitGraph G f)
+Stretch.Clone.kernel_iff {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (st : Strong G)
+  (other : ∃ t, v ≠ t) (h : Stretch.Good G Stretch.PC) (J : W → Prop) :
+  Stretch.Kernel (splitGraph G f) Stretch.PC J ↔ Stretch.Kernel G Stretch.PC (imageK f J) ∧ AtMostOne f J
+Stretch.Clone.count_clones {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (st : Strong G)
+  (other : ∃ t, v ≠ t) (h : Stretch.Good G Stretch.PC) (L : Stretch.Pairs.Listing V) (M : Stretch.Pairs.Listing W) :
+  Stretch.Pairs.countK M (splitGraph G f) =
+    omitting (Stretch.Pairs.kernels L G) v + (copies M f v).length * contain (Stretch.Pairs.kernels L G) v
+Stretch.Clone.still_none {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (st : Strong G)
+  (other : ∃ t, v ≠ t) (h : Stretch.Good G Stretch.PC) (empty : ¬∃ K, Stretch.Kernel G Stretch.PC K) :
+  ¬∃ J, Stretch.Kernel (splitGraph G f) Stretch.PC J
+'Stretch.Clone.tail_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Clone.restart' depends on axioms: [propext]
+'Stretch.Clone.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Clone.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Clone.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Clone.same_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Clone.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Clone.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Clone.choices_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Clone.count_clones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Clone.still_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Clone.circuit_projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cloning Checks/review.py
+Initial list
+original strong: False bad cycles: 2 kernels: [['w2'], ['w1'], ['v'], ['u']]
+ PCP reaches {'u': ['v', 'w1', 'w2'], 'v': ['u', 'w1', 'w2'], 'w1': ['u', 'v', 'w2'], 'w2': ['u', 'v', 'w1'], 'x': ['u', 'v', 'w1', 'w2']}
+ Bad cycles [(['u', 'v', 'w1', 'u'], [0, 1, 0]), (['u', 'v', 'w2', 'u'], [0, 0, 1])]
+two copies strong: False bad cycles: 4 kernels: [['w2'], ['w1'], ['v2'], ['v1'], ['u']]
+ PCP reaches {'u': ['v1', 'v2', 'w1', 'w2'], 'v1': ['u', 'v2', 'w1', 'w2'], 'v2': ['u', 'v1', 'w1', 'w2'], 'w1': ['u', 'v1', 'v2', 'w2'], 'w2': ['u', 'v1', 'v2', 'w1'], 'x': ['u', 'v1', 'v2', 'w1', 'w2']}
+ Bad cycles [(['u', 'v1', 'w1', 'u'], [0, 1, 0]), (['u', 'v1', 'w2', 'u'], [0, 0, 1]), (['u', 'v2', 'w1', 'u'], [0, 1, 0]), (['u', 'v2', 'w2', 'u'], [0, 0, 1])]
+
+Change w1 -> u to 1
+original strong: False bad cycles: 2 kernels: [['w2'], ['w1'], ['v'], ['u']]
+ PCP reaches {'u': ['v', 'w1', 'w2'], 'v': ['u', 'w1', 'w2'], 'w1': ['u', 'v', 'w2'], 'w2': ['u', 'v', 'w1'], 'x': ['u', 'v', 'w1', 'w2']}
+ Bad cycles [(['u', 'v', 'w1', 'u'], [0, 1, 1]), (['u', 'v', 'w2', 'u'], [0, 0, 1])]
+two copies strong: False bad cycles: 4 kernels: [['w2'], ['w1'], ['v2'], ['v1'], ['u']]
+ PCP reaches {'u': ['v1', 'v2', 'w1', 'w2'], 'v1': ['u', 'v2', 'w1', 'w2'], 'v2': ['u', 'v1', 'w1', 'w2'], 'w1': ['u', 'v1', 'v2', 'w2'], 'w2': ['u', 'v1', 'v2', 'w1'], 'x': ['u', 'v1', 'v2', 'w1', 'w2']}
+ Bad cycles [(['u', 'v1', 'w1', 'u'], [0, 1, 1]), (['u', 'v1', 'w2', 'u'], [0, 0, 1]), (['u', 'v2', 'w1', 'u'], [0, 1, 1]), (['u', 'v2', 'w2', 'u'], [0, 0, 1])]
+
+Also add x -> w2 in colour 1 and w2 -> x in colour 0
+original strong: True bad cycles: 6 kernels: [['w2'], ['w1'], ['v'], ['u']]
+ PCP reaches {'u': ['v', 'w1', 'w2'], 'v': ['u', 'w1', 'w2'], 'w1': ['u', 'v', 'w2'], 'w2': ['u', 'v', 'w1', 'x'], 'x': ['u', 'v', 'w1', 'w2']}
+ Bad cycles [(['u', 'v', 'w1', 'u'], [0, 1, 1]), (['u', 'v', 'w1', 'w2', 'x', 'u'], [0, 1, 0, 0, 0]), (['u', 'v', 'w2', 'u'], [0, 0, 1]), (['u', 'v', 'w2', 'x', 'u'], [0, 0, 0, 0]), (['u', 'v', 'w2', 'x', 'w1', 'u'], [0, 0, 0, 1, 1]), (['w1', 'w2', 'x', 'w1'], [0, 0, 1])]
+two copies strong: True bad cycles: 11 kernels: [['w2'], ['w1'], ['v2'], ['v1'], ['u']]
+ PCP reaches {'u': ['v1', 'v2', 'w1', 'w2'], 'v1': ['u', 'v2', 'w1', 'w2'], 'v2': ['u', 'v1', 'w1', 'w2'], 'w1': ['u', 'v1', 'v2', 'w2'], 'w2': ['u', 'v1', 'v2', 'w1', 'x'], 'x': ['u', 'v1', 'v2', 'w1', 'w2']}
+ Bad cycles [(['u', 'v1', 'w1', 'u'], [0, 1, 1]), (['u', 'v1', 'w1', 'w2', 'x', 'u'], [0, 1, 0, 0, 0]), (['u', 'v1', 'w2', 'u'], [0, 0, 1]), (['u', 'v1', 'w2', 'x', 'u'], [0, 0, 0, 0]), (['u', 'v1', 'w2', 'x', 'w1', 'u'], [0, 0, 0, 1, 1]), (['u', 'v2', 'w1', 'u'], [0, 1, 1]), (['u', 'v2', 'w1', 'w2', 'x', 'u'], [0, 1, 0, 0, 0]), (['u', 'v2', 'w2', 'u'], [0, 0, 1]), (['u', 'v2', 'w2', 'x', 'u'], [0, 0, 0, 0]), (['u', 'v2', 'w2', 'x', 'w1', 'u'], [0, 0, 0, 1, 1]), (['w1', 'w2', 'x', 'w1'], [0, 0, 1])]
+
+Interpret x -> w2 as 0 instead, retaining w2 -> x
+original strong: True bad cycles: 7 kernels: [['w2'], ['w1'], ['v'], ['u']]
+ PCP reaches {'u': ['v', 'w1', 'w2'], 'v': ['u', 'w1', 'w2'], 'w1': ['u', 'v', 'w2'], 'w2': ['u', 'v', 'w1', 'x'], 'x': ['u', 'v', 'w1', 'w2']}
+ Bad cycles [(['u', 'v', 'w1', 'u'], [0, 1, 1]), (['u', 'v', 'w1', 'w2', 'x', 'u'], [0, 1, 0, 0, 0]), (['u', 'v', 'w2', 'u'], [0, 0, 1]), (['u', 'v', 'w2', 'x', 'u'], [0, 0, 0, 0]), (['u', 'v', 'w2', 'x', 'w1', 'u'], [0, 0, 0, 1, 1]), (['w1', 'w2', 'x', 'w1'], [0, 0, 1]), (['w2', 'x', 'w2'], [0, 0])]
+two copies strong: True bad cycles: 12 kernels: [['w2'], ['w1'], ['v2'], ['v1'], ['u']]
+ PCP reaches {'u': ['v1', 'v2', 'w1', 'w2'], 'v1': ['u', 'v2', 'w1', 'w2'], 'v2': ['u', 'v1', 'w1', 'w2'], 'w1': ['u', 'v1', 'v2', 'w2'], 'w2': ['u', 'v1', 'v2', 'w1', 'x'], 'x': ['u', 'v1', 'v2', 'w1', 'w2']}
+ Bad cycles [(['u', 'v1', 'w1', 'u'], [0, 1, 1]), (['u', 'v1', 'w1', 'w2', 'x', 'u'], [0, 1, 0, 0, 0]), (['u', 'v1', 'w2', 'u'], [0, 0, 1]), (['u', 'v1', 'w2', 'x', 'u'], [0, 0, 0, 0]), (['u', 'v1', 'w2', 'x', 'w1', 'u'], [0, 0, 0, 1, 1]), (['u', 'v2', 'w1', 'u'], [0, 1, 1]), (['u', 'v2', 'w1', 'w2', 'x', 'u'], [0, 1, 0, 0, 0]), (['u', 'v2', 'w2', 'u'], [0, 0, 1]), (['u', 'v2', 'w2', 'x', 'u'], [0, 0, 0, 0]), (['u', 'v2', 'w2', 'x', 'w1', 'u'], [0, 0, 0, 1, 1]), (['w1', 'w2', 'x', 'w1'], [0, 0, 1]), (['w2', 'x', 'w2'], [0, 0])]
+
+Two-vertex control
+original strong: True bad cycles: 0 kernels: [['v'], ['u']]
+ PCP reaches {'u': ['v'], 'v': ['u']}
+ Bad cycles []
+two copies strong: True bad cycles: 0 kernels: [['v2'], ['v1'], ['u']]
+ PCP reaches {'u': ['v1', 'v2'], 'v1': ['u', 'v2'], 'v2': ['u', 'v1']}
+ Bad cycles []
+
+48 interpretations of the edits. Each has a bad cycle and kernel {u} before and after cloning.
+One-sided example, m = 1 kernels [['v1'], ['r'], ['q'], ['p']]
+One-sided example, m = 2 kernels [['v2'], ['v1'], ['r'], ['q'], ['p']]
+One-sided example, m = 3 kernels [['v3'], ['v2'], ['v1'], ['r'], ['q'], ['p']]
+One-sided example, m = 4 kernels [['v4'], ['v3'], ['v2'], ['v1'], ['r'], ['q'], ['p']]
+✔ [2/6] Built CorePCP (1.1s)
+✔ [3/6] Built Meaning (514ms)
+✔ [4/6] Built Connectivity (461ms)
+ℹ [5/6] Built Boundary (7.0s)
+info: Boundary.lean:109:0: 'PCP.Boundary.enumerate' depends on axioms: [propext, Quot.sound]
+info: Boundary.lean:110:0: 'PCP.Boundary.canonical' does not depend on any axioms
+info: Boundary.lean:111:0: 'PCP.Boundary.once' depends on axioms: [propext, Quot.sound]
+info: Boundary.lean:112:0: 'PCP.Boundary.valid_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Boundary.lean:113:0: 'PCP.Boundary.strong_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Boundary.lean:114:0: 'PCP.Boundary.counts' depends on axioms: [propext, Quot.sound]
+info: Boundary.lean:115:0: 'PCP.Boundary.no_count_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Boundary.lean:116:0: 'PCP.Boundary.bad_outputs' depends on axioms: [propext, Quot.sound]
+info: Boundary.lean:117:0: 'PCP.Boundary.new_reach' depends on axioms: [propext, Quot.sound]
+info: Boundary.lean:118:0: 'PCP.Boundary.last_attempt' depends on axioms: [propext]
+info: Boundary.lean:119:0: 'PCP.Boundary.last_has_kernel' depends on axioms: [propext, Quot.sound]
+info: Boundary.lean:120:0: [[4], [3], [1], [0]]
+info: Boundary.lean:121:0: [[5], [4], [3], [2], [1], [0]]
+info: Boundary.lean:122:0: [[3], [2, 4], [1], [0]]
+info: Boundary.lean:123:0: [[5], [3], [2], [1], [0]]
+info: Boundary.lean:124:0: [[5], [3], [2], [0]]
+Build completed successfully (6 jobs).
+'PCP.Boundary.enumerate' depends on axioms: [propext, Quot.sound]
+'PCP.Boundary.canonical' does not depend on any axioms
+'PCP.Boundary.once' depends on axioms: [propext, Quot.sound]
+'PCP.Boundary.valid_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.Boundary.strong_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.Boundary.counts' depends on axioms: [propext, Quot.sound]
+'PCP.Boundary.no_count_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.Boundary.bad_outputs' depends on axioms: [propext, Quot.sound]
+'PCP.Boundary.new_reach' depends on axioms: [propext, Quot.sound]
+'PCP.Boundary.last_attempt' depends on axioms: [propext]
+'PCP.Boundary.last_has_kernel' depends on axioms: [propext, Quot.sound]
+[[4], [3], [1], [0]]
+[[5], [4], [3], [2], [1], [0]]
+[[3], [2, 4], [1], [0]]
+[[5], [3], [2], [1], [0]]
+[[5], [3], [2], [0]]
+Boundary check.py
+initial with x in-neighbours of v: ['u', 'x']
+original strong True bad cycles 1 kernels [['w2'], ['w1'], ['v'], ['u']]
+two copies strong True bad cycles 4 kernels [['w2'], ['w1'], ['v2'], ['v1'], ['u']]
+with x and y in-neighbours of v: ['u', 'x', 'y']
+original strong True bad cycles 1 kernels [['x', 'y'], ['w1'], ['v'], ['u']]
+two copies strong True bad cycles 8 kernels [['y'], ['w2'], ['w1'], ['v2'], ['v1'], ['u']]
+with y only in-neighbours of v: ['u', 'y']
+original strong True bad cycles 0 kernels [['y'], ['w1'], ['v'], ['u']]
+two copies strong True bad cycles 2 kernels [['y'], ['w2'], ['w1'], ['v2'], ['v1'], ['u']]
+with y, u->v changed to 0 in-neighbours of v: ['u', 'y']
+original strong True bad cycles 2 kernels [['w2', 'y'], ['u']]
+two copies strong True bad cycles 8 kernels [['w2'], ['u']]
+eight with extra 6->7, v denotes 6 in-neighbours of v: ['5']
+original strong True bad cycles 1 kernels [['1', '7']]
+two copies strong True bad cycles 2 kernels [['1', '7']]
+eight with 6->5 removed as well in-neighbours of v: ['5']
+original strong True bad cycles 1 kernels [['1', '7']]
+two copies strong True bad cycles 2 kernels [['1', '7']]
+final six as listed in-neighbours of v: ['e']
+original strong True bad cycles 4 kernels [['v'], ['e'], ['c'], ['b']]
+  bad cycles: [(['a', 'c', 'd', 'e', 'v', 'a'], [1, 0, 1, 0, 0]), (['a', 'c', 'd', 'a'], [1, 0, 0]), (['a', 'c', 'e', 'v', 'a'], [1, 1, 0, 0]), (['b', 'c', 'd', 'e', 'v', 'b'], [0, 0, 1, 0, 1])]
+  reachability: {'a': ['b', 'c', 'd', 'e', 'v'], 'b': ['c', 'e', 'v'], 'c': ['b', 'd', 'e', 'v'], 'd': ['a', 'b', 'c', 'e', 'v'], 'e': ['b', 'c', 'v'], 'v': ['a', 'b', 'c', 'd', 'e']}
+two copies strong True bad cycles 7 kernels [['v2'], ['v1'], ['e'], ['c'], ['b']]
+  bad cycles: [(['a', 'c', 'd', 'e', 'v1', 'a'], [1, 0, 1, 0, 0]), (['a', 'c', 'd', 'e', 'v2', 'a'], [1, 0, 1, 0, 0]), (['a', 'c', 'd', 'a'], [1, 0, 0]), (['a', 'c', 'e', 'v1', 'a'], [1, 1, 0, 0]), (['a', 'c', 'e', 'v2', 'a'], [1, 1, 0, 0]), (['b', 'c', 'd', 'e', 'v1', 'b'], [0, 0, 1, 0, 1]), (['b', 'c', 'd', 'e', 'v2', 'b'], [0, 0, 1, 0, 1])]
+  reachability: {'a': ['b', 'c', 'd', 'e', 'v1', 'v2'], 'b': ['c', 'e', 'v1', 'v2'], 'c': ['b', 'd', 'e', 'v1', 'v2'], 'd': ['a', 'b', 'c', 'e', 'v1', 'v2'], 'e': ['b', 'c', 'v1', 'v2'], 'v1': ['a', 'b', 'c', 'd', 'e', 'v2'], 'v2': ['a', 'b', 'c', 'd', 'e', 'v1']}
+six plus a->v of colour 0 in-neighbours of v: ['e', 'a']
+original strong True bad cycles 6 kernels [['v'], ['e'], ['c'], ['b']]
+two copies strong True bad cycles 15 kernels [['v2'], ['v1'], ['e'], ['c'], ['b']]
+six plus a->v of colour 1 in-neighbours of v: ['e', 'a']
+original strong True bad cycles 5 kernels [['v'], ['e'], ['c'], ['b']]
+two copies strong True bad cycles 13 kernels [['v2'], ['v1'], ['e'], ['c'], ['b']]
+Paths witnessing {v} in the final six
+a -> c -> d -> e -> v [1, 0, 1, 0]
+b -> c -> e -> v [0, 1, 0]
+c -> e -> v [1, 0]
+d -> e -> v [1, 0]
+e -> v [0]
+v->y colour 0 A=3 B=1 m=2 output 6 improper output cycles 2
+new reach ['y', 'v1', 'w1', 'u', 'v2', 'w2'] [1, 0, 1, 2, 1]
+v->y colour 2 A=3 B=1 m=2 output 5 improper output cycles 4
+✔ [2/18] Built CorePCP (1.7s)
+✔ [3/18] Built Meaning (575ms)
+✔ [4/18] Built Connectivity (480ms)
+✔ [5/18] Built Stretch (5.1s)
+✔ [6/18] Built Paths (1.5s)
+✔ [7/18] Built Pairs (1.4s)
+✔ [8/18] Built Counting (1.5s)
+✔ [9/18] Built Cycles (5.4s)
+✔ [10/18] Built Fibres (735ms)
+✔ [11/18] Built Shorten (556ms)
+✔ [12/18] Built Stabilize (499ms)
+✔ [13/18] Built Formula (483ms)
+✔ [14/18] Built Proper (418ms)
+✔ [15/18] Built Criterion (415ms)
+✔ [16/18] Built Creation (17s)
+ℹ [17/18] Built Audit (946ms)
+info: Audit.lean:4:0: 'Stretch.Fibre.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:5:0: 'Stretch.Fibre.after_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:6:0: 'Stretch.Fibre.lift_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:7:0: 'Stretch.Fibre.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:8:0: 'Stretch.Fibre.same_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:9:0: 'Stretch.Fibre.Route.old_or_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:10:0: 'Stretch.Fibre.containing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:11:0: 'Stretch.Fibre.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:12:0: 'Stretch.Fibre.contain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:13:0: 'Stretch.Fibre.count_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:14:0: 'Stretch.Fibre.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:15:0: 'Stretch.Fibre.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:16:0: Stretch.Fibre.stability {V W U : Type} {G : Stretch.Graph V} {f : W → V} {g : U → V} {v : V} (s : Split G f v)
+  (t : Split G g v) (st : Strong G) (other : ∃ u, v ≠ u) (h : Stretch.Good G Stretch.PC) (L : Stretch.Pairs.Listing V)
+  (M : Stretch.Pairs.Listing W) (N : Stretch.Pairs.Listing U) (m : Nat) (hm : 2 ≤ m) (fm : (copies M f v).length = m)
+  (g2 : (copies N g v).length = 2) :
+  Stretch.Pairs.countK M (splitGraph G f) =
+    Stretch.Pairs.countK N (splitGraph G g) + (m - 2) * contain (Stretch.Pairs.kernels L G) v
+info: Audit.lean:17:0: Stretch.Fibre.zero_iff {V W U : Type} {G : Stretch.Graph V} {f : W → V} {g : U → V} {v : V} (s : Split G f v)
+  (t : Split G g v) (st : Strong G) (other : ∃ u, v ≠ u) (h : Stretch.Good G Stretch.PC) (L : Stretch.Pairs.Listing V)
+  (M : Stretch.Pairs.Listing W) (N : Stretch.Pairs.Listing U) (fm : 2 ≤ (copies M f v).length)
+  (g2 : (copies N g v).length = 2) :
+  Stretch.Pairs.countK M (splitGraph G f) = 0 ↔ Stretch.Pairs.countK N (splitGraph G g) = 0
+info: Audit.lean:18:0: 'Stretch.Fibre.forced_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:19:0: 'Stretch.Fibre.direct_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:20:0: 'Stretch.Fibre.direct_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:21:0: 'Stretch.Fibre.compatible_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:22:0: 'Stretch.Fibre.proper_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:23:0: 'Stretch.Fibre.proper_still_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:24:0: 'Stretch.Fibre.good_of_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:25:0: 'Stretch.Fibre.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:26:0: Stretch.Fibre.criterion {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (two : Two f v)
+  (st : Strong G) (h : Stretch.Good G Stretch.PC) : Stretch.Good (splitGraph G f) Stretch.PC ↔ Compatible G v
+info: Audit.lean:27:0: Stretch.Fibre.proper_count {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (st : Strong G)
+  (other : ∃ t, v ≠ t) (h : Stretch.Good G Stretch.PC) (out : Stretch.Good (splitGraph G f) Stretch.PC)
+  (L : Stretch.Pairs.Listing V) (M : Stretch.Pairs.Listing W) (n : 2 ≤ (copies M f v).length) :
+  Stretch.Pairs.countK M (splitGraph G f) =
+    omitting (Stretch.Pairs.kernels L G) v + (copies M f v).length * contain (Stretch.Pairs.kernels L G) v
+info: Audit.lean:28:0: 'PCP.Creation.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:29:0: 'PCP.Creation.copies_correct' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:30:0: 'PCP.Creation.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:31:0: 'PCP.Creation.lists' depends on axioms: [propext]
+info: Audit.lean:32:0: 'PCP.Creation.created' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:33:0: 'PCP.Creation.outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18 jobs).
+'Stretch.Fibre.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.after_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.lift_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.same_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.Route.old_or_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.containing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.contain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.count_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stretch.Fibre.stability {V W U : Type} {G : Stretch.Graph V} {f : W → V} {g : U → V} {v : V} (s : Split G f v)
+  (t : Split G g v) (st : Strong G) (other : ∃ u, v ≠ u) (h : Stretch.Good G Stretch.PC) (L : Stretch.Pairs.Listing V)
+  (M : Stretch.Pairs.Listing W) (N : Stretch.Pairs.Listing U) (m : Nat) (hm : 2 ≤ m) (fm : (copies M f v).length = m)
+  (g2 : (copies N g v).length = 2) :
+  Stretch.Pairs.countK M (splitGraph G f) =
+    Stretch.Pairs.countK N (splitGraph G g) + (m - 2) * contain (Stretch.Pairs.kernels L G) v
+Stretch.Fibre.zero_iff {V W U : Type} {G : Stretch.Graph V} {f : W → V} {g : U → V} {v : V} (s : Split G f v)
+  (t : Split G g v) (st : Strong G) (other : ∃ u, v ≠ u) (h : Stretch.Good G Stretch.PC) (L : Stretch.Pairs.Listing V)
+  (M : Stretch.Pairs.Listing W) (N : Stretch.Pairs.Listing U) (fm : 2 ≤ (copies M f v).length)
+  (g2 : (copies N g v).length = 2) :
+  Stretch.Pairs.countK M (splitGraph G f) = 0 ↔ Stretch.Pairs.countK N (splitGraph G g) = 0
+'Stretch.Fibre.forced_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.direct_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.direct_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.compatible_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.proper_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.proper_still_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.good_of_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.Fibre.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stretch.Fibre.criterion {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (two : Two f v)
+  (st : Strong G) (h : Stretch.Good G Stretch.PC) : Stretch.Good (splitGraph G f) Stretch.PC ↔ Compatible G v
+Stretch.Fibre.proper_count {V W : Type} {G : Stretch.Graph V} {f : W → V} {v : V} (s : Split G f v) (st : Strong G)
+  (other : ∃ t, v ≠ t) (h : Stretch.Good G Stretch.PC) (out : Stretch.Good (splitGraph G f) Stretch.PC)
+  (L : Stretch.Pairs.Listing V) (M : Stretch.Pairs.Listing W) (n : 2 ≤ (copies M f v).length) :
+  Stretch.Pairs.countK M (splitGraph G f) =
+    omitting (Stretch.Pairs.kernels L G) v + (copies M f v).length * contain (Stretch.Pairs.kernels L G) v
+'PCP.Creation.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.Creation.copies_correct' depends on axioms: [propext, Quot.sound]
+'PCP.Creation.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.Creation.lists' depends on axioms: [propext]
+'PCP.Creation.created' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCP.Creation.outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage7-Stability Checks/test.py
+v -> y colour 0 counts for 1..6 copies [4, 6, 7, 8, 9, 10] B 1 prediction at 100 104
+v -> y colour 2 counts for 1..6 copies [4, 5, 6, 7, 8, 9] B 1 prediction at 100 103
+2 vertices, 16 inputs, 6 qualifying graphs passed for 1..4 copies
+3 vertices, 4096 inputs, 348 qualifying graphs passed for 1..4 copies
+Two triangles with compatible turns, counts and B ([5, 6, 7, 8, 9, 10], 1)
+Doubled 0 kernels [['5'], ['2', '6']] improper cycle and colours (['3', 'v1', '4', 'v2', '7', '5', '3'], [2, 0, 1, 1, 0, 1])
+Eight-vertex example, cloning 0 counts [0, 2, 2, 2] B 0
+Eight-vertex example, cloning 1 counts [0, 0, 0, 0] B 0
+Eight-vertex example, cloning 2 counts [0, 0, 0, 0] B 0
+Doubled 3 kernels [['5'], ['4', '6'], ['2', '6'], ['1', '6']] improper cycle and colours (['0', 'v1', '1', 'v2', '0'], [0, 1, 2, 2])
+Eight-vertex example, cloning 3 counts [0, 4, 4, 4] B 0
+Eight-vertex example, cloning 4 counts [0, 0, 0, 0] B 0
+Doubled 5 kernels [['1', '6']] improper cycle and colours (['0', '7', 'v1', '6', 'v2', '3', '0'], [1, 0, 2, 1, 1, 2])
+Eight-vertex example, cloning 5 counts [0, 1, 1, 1] B 0
+Eight-vertex example, cloning 6 counts [0, 0, 0, 0] B 0
+Eight-vertex example, cloning 7 counts [0, 0, 0, 0] B 0
+All assertions passed.
+Review reader_examples.py
+17 vertices, 15 gains, kernel sizes and frequencies {2: 9}
+20 vertices, 15 gains, kernel sizes and frequencies {2: 3, 3: 18}
+All five rows agree with the recurrence.
+Arc 04 colour 0 kernel counts 4 6
+Arc 04 colour 2 kernel counts 4 5
+Both three-vertex relations checked directly.
+Review Extension/reconstruct.py
+h k vertices arcs old_pairs new_pairs gains kernels_after min_size max_size
+4 0 17 22 160 175 15 9 2 2
+4 1 20 26 172 187 15 21 2 3
+4 2 23 30 184 199 15 51 3 4
+4 3 26 34 196 211 15 123 3 5
+4 4 29 38 208 223 15 297 4 6
+4 6 35 46 232 247 15 1731 5 8
+4 8 41 54 256 271 15 10089 6 10
+5 0 23 28 293 321 28 16 2 2
+5 1 27 33 313 341 28 52 2 3
+5 2 31 38 333 361 28 172 3 4
+5 3 35 43 353 381 28 568 3 5
+5 4 39 48 373 401 28 1876 4 6
+5 6 47 58 413 441 28 20464 5 8
+5 8 55 68 453 481 28 223228 6 10
+6 0 29 34 466 511 45 25 2 2
+6 1 34 40 496 541 45 105 2 3
+6 2 39 46 526 571 45 445 3 4
+6 3 44 52 556 601 45 1885 3 5
+6 4 49 58 586 631 45 7985 4 6
+6 6 59 70 646 691 45 143285 5 8
+6 8 69 82 706 751 45 2571145 6 10
+7 0 35 40 679 745 66 36 2 2
+7 1 41 47 721 787 66 186 2 3
+7 2 47 54 763 829 66 966 3 4
+7 3 53 61 805 871 66 5016 3 5
+7 4 59 68 847 913 66 26046 4 6
+7 6 71 82 931 997 66 702276 5 8
+7 8 83 96 1015 1081 66 18935406 6 10
+8 0 41 46 932 1023 91 49 2 2
+8 1 48 54 988 1079 91 301 2 3
+8 2 55 62 1044 1135 91 1855 3 4
+8 3 62 70 1100 1191 91 11431 3 5
+8 4 69 78 1156 1247 91 70441 4 6
+8 6 83 94 1268 1359 91 2674903 5 8
+8 8 97 110 1380 1471 91 101575873 6 10
+9 0 47 52 1225 1345 120 64 2 2
+9 1 55 61 1297 1417 120 456 2 3
+9 2 63 70 1369 1489 120 3256 3 4
+9 3 71 79 1441 1561 120 23248 3 5
+9 4 79 88 1513 1633 120 165992 4 6
+9 6 95 106 1657 1777 120 8462336 5 8
+9 8 111 124 1801 1921 120 431413144 6 10
+10 0 53 58 1558 1711 153 81 2 2
+10 1 62 68 1648 1801 153 657 2 3
+10 2 71 78 1738 1891 153 5337 3 4
+10 3 80 88 1828 1981 153 43353 3 5
+10 4 89 98 1918 2071 153 352161 4 6
+10 6 107 118 2098 2251 153 23237289 5 8
+10 8 125 138 2278 2431 153 1533308913 6 10
+11 0 59 64 1931 2121 190 100 2 2
+11 1 69 75 2041 2231 190 910 2 3
+11 2 79 86 2151 2341 190 8290 3 4
+11 3 89 97 2261 2451 190 75520 3 5
+11 4 99 108 2371 2561 190 687970 4 6
+11 6 119 130 2591 2781 190 57093220 5 8
+11 8 139 152 2811 3001 190 4738049290 6 10
+12 0 65 70 2344 2575 231 121 2 2
+12 1 76 82 2476 2707 231 1221 2 3
+12 2 87 94 2608 2839 231 12331 3 4
+12 3 98 106 2740 2971 231 124531 3 5
+12 4 109 118 2872 3103 231 1257641 4 6
+12 6 131 142 3136 3367 231 128267051 5 8
+12 8 153 166 3400 3631 231 13081981561 6 10
+13 0 71 76 2797 3073 276 144 2 2
+13 1 83 89 2953 3229 276 1596 2 3
+13 2 95 102 3109 3385 276 17700 3 4
+13 3 107 115 3265 3541 276 196296 3 5
+13 4 119 128 3421 3697 276 2176956 4 6
+13 6 143 154 3733 4009 276 267747888 5 8
+13 8 167 180 4045 4321 276 32930813268 6 10
+14 0 77 82 3290 3615 325 169 2 2
+14 1 90 96 3472 3797 325 2041 2 3
+14 2 103 110 3654 3979 325 24661 3 4
+14 3 116 124 3836 4161 325 297973 3 5
+14 4 129 138 4018 4343 325 3600337 4 6
+14 6 155 166 4382 4707 325 525624541 5 8
+14 8 181 194 4746 5071 325 76737582649 6 10
+Review Extension/challenges.py
+Eight, nine and both cloning comparisons passed.
+triangles 0 11 4 4
+triangles 1 13 4 6
+triangles 2 15 4 10
+triangles 3 17 4 16
+triangles 4 19 4 26
+triangles 5 21 4 42
+triangles 6 23 4 68
+triangles 7 25 4 110
+triangles 8 27 4 178
+triangles 9 29 4 288
+triangles 10 31 4 466
+fixed-endpoint fillings 4 54
+monotone, cycle-proper, kernel-creating edits 4 44 tested [(('U2', 'C'), 0, 15, 9)]
+fixed-endpoint fillings 5 250
+monotone, cycle-proper, kernel-creating edits 5 56 tested [(('U3', 'C'), 0, 28, 16), (('A', 'W1'), 0, 40, 13)]
+monotone, cycle-proper, kernel-creating edits 6 68 tested [(('U4', 'C'), 0, 45, 25)]
+alternative W edit 5 40 13
+alternative W edit 7 96 31
+alternative W edit 9 176 57
+alternative W edit 11 280 91
+alternative W edit 13 408 133
+alternative W edit 15 560 183
+77 vertices, counted from PC paths 400 415 395508969 [(12, 69), (13, 5940), (14, 147312), (15, 1647360), (16, 9993984), (17, 36062208), (18, 80855040), (19, 113639424), (20, 97320960), (21, 46399488), (22, 9437184)]
+Review Extension/combined.py
+h k original U W both
+5 0 0 16 13 5
+5 1 0 52 43 17
+5 2 0 172 142 56
+5 3 0 568 469 185
+5 5 0 6196 5116 2018
+5 8 0 223228 184318 72704
+6 0 0 25 21 6
+6 1 0 105 89 26
+6 2 0 445 377 110
+6 3 0 1885 1597 466
+6 5 0 33825 28657 8362
+6 8 0 2571145 2178309 635622
+7 0 0 36 31 7
+7 1 0 186 161 37
+7 2 0 966 836 192
+7 3 0 5016 4341 997
+7 5 0 135246 117046 26882
+7 8 0 18935406 16387276 3763672
+8 0 0 49 43 8
+8 1 0 301 265 50
+8 2 0 1855 1633 308
+8 3 0 11431 10063 1898
+8 5 0 434077 382129 72074
+8 8 0 101575873 89419819 16865624
+9 0 0 64 57 9
+9 1 0 456 407 65
+9 2 0 3256 2906 464
+9 3 0 23248 20749 3313
+9 5 0 1185192 1057792 168898
+9 8 0 431413144 385039194 61479336
+10 0 0 81 73 10
+10 1 0 657 593 82
+10 2 0 5337 4817 666
+10 3 0 43353 39129 5410
+10 5 0 2860641 2581921 356978
+10 8 0 1533308913 1383914473 191340874
+11 0 0 100 91 11
+11 1 0 910 829 101
+11 2 0 8290 7552 920
+11 3 0 75520 68797 8381
+11 5 0 6267250 5709322 695522
+11 8 0 4738049290 4316254984 525815552
+12 0 0 121 111 12
+12 1 0 1221 1121 122
+12 2 0 12331 11321 1232
+12 3 0 124531 114331 12442
+12 5 0 12700941 11660641 1268962
+12 8 0 13081981561 12010471551 1307032092
+Review Extension/triangle_walk.py
+k vertices walk_kernels_both edited_path_kernels
+0 11 3 4
+1 13 5 6
+2 15 8 10
+3 17 13 16
+4 19 21 26
+5 21 34 42
+6 23 55 68
+7 25 89 110
+8 27 144 178
+9 29 233 288
+10 31 377 466
+11 33 610 754
+12 35 987 1220
+13 37 1597 1974
+14 39 2584 3194
+15 41 4181 5168
+16 43 6765 8362
+17 45 10946 13530
+18 47 17711 21892
+19 49 28657 35422
+20 51 46368 57314
+Review Extension/size_audit.py
+Attachment cases 49755 including unsafe 22383
+h 4 k 0 vertices 17 total 9 by size {2: 9}
+h 4 k 1 vertices 20 total 21 by size {2: 3, 3: 18}
+h 4 k 2 vertices 23 total 51 by size {3: 15, 4: 36}
+h 4 k 4 vertices 29 total 297 by size {4: 21, 5: 132, 6: 144}
+h 4 k 8 vertices 41 total 10089 by size {6: 33, 7: 600, 8: 2736, 9: 4416, 10: 2304}
+h 4 k 10 vertices 47 total 58803 by size {7: 39, 8: 1020, 9: 7056, 10: 19200, 11: 22272, 12: 9216}
+h 4 k 20 vertices 77 total 395508969 by size {12: 69, 13: 5940, 14: 147312, 15: 1647360, 16: 9993984, 17: 36062208, 18: 80855040, 19: 113639424, 20: 97320960, 21: 46399488, 22: 9437184}
+h 5 k 9 vertices 59 total 737272 by size {6: 4, 7: 600, 8: 13500, 9: 102060, 10: 306180, 11: 314928}
+h 6 k 9 vertices 74 total 10891545 by size {6: 5, 7: 1300, 8: 51200, 9: 680960, 10: 3604480, 11: 6553600}
+h 7 k 9 vertices 89 total 98323656 by size {6: 6, 7: 2400, 8: 146250, 9: 3018750, 10: 24843750, 11: 70312500}
+Review Extension/clique_check.py
+k triangles max_independent paths maximum_size number_largest
+0 1 3 4 2 4
+1 2 5 6 3 4
+2 3 8 10 4 4
+3 4 13 16 5 4
+4 5 21 26 6 4
+5 6 34 42 7 4
+6 7 55 68 8 4
+Review Extension/middle_check.py
+Single arc | proper kernels {v}, {u,v}, {v} | monochromatic {v} in all three
+Proper directed cycles | n | D | Q | T | monochromatic counts
+cycle 3 3 4 6 | 0 0 0
+cycle 4 4 5 8 | 2 2 2
+cycle 5 5 6 10 | 0 0 0
+cycle 6 6 7 12 | 2 2 2
+cycle 7 7 8 14 | 0 0 0
+cycle 8 8 9 16 | 2 2 2
+cycle 9 9 10 18 | 0 0 0
+Review Seven-induced.py
+Full graph (independent incl. empty, absorbent, kernels) (18, 45, [])
+a a
+x x
+b b
+y y
+c c
+z z
+s s
+ax x
+ab ab
+ay ay
+ac ac
+az a
+as as
+xb b
+xy xy
+xc xc
+xz xz
+xs s
+by y
+bc bc
+bz bz
+bs bs
+yc c
+yz yz
+ys s
+cz z
+cs cs
+zs s
+axb b
+axy xy
+axc xc
+axz xz
+axs as
+aby ay
+abc abc
+abz ab
+abs abs
+ayc ac
+ayz ay
+ays as
+acz a
+acs acs
+azs as
+xby xy
+xbc bc
+xbz bz
+xbs bs
+xyc xc
+xyz xyz
+xys s
+xcz xz
+xcs cs
+xzs s
+byc c
+byz yz
+bys bs
+bcz bz
+bcs bcs
+bzs bs
+ycz yz
+ycs cs
+yzs s
+czs cs
+axby xy
+axbc bc
+axbz bz
+axbs bs
+axyc xc
+axyz xyz
+axys as
+axcz xz
+axcs acs
+axzs as
+abyc ac
+abyz ay
+abys abs
+abcz ab
+abcs abcs
+abzs abs
+aycz ay
+aycs acs
+ayzs as
+aczs as
+xbyc xc
+xbyz xyz
+xbys bs
+xbcz bz
+xbcs bcs
+xbzs bs
+xycz xyz
+xycs cs
+xyzs s
+xczs cs
+bycz yz
+bycs cs
+byzs bs
+bczs bcs
+yczs cs
+axbyc xc
+axbyz xyz
+axbys bs
+axbcz bz
+axbcs bcs
+axbzs bs
+axycz xyz
+axycs acs
+axyzs as
+axczs as
+abycz ay
+abycs acs
+abyzs abs
+abczs abs
+ayczs as
+xbycz xyz
+xbycs cs
+xbyzs bs
+xbczs bcs
+xyczs cs
+byczs cs
+axbycz xyz
+axbycs acs
+axbyzs bs
+axbczs bcs
+axyczs as
+abyczs abs
+xbyczs cs
+Number of kernels -> number of nonempty proper induced subgraphs {1: 126}
+All requested checks passed.

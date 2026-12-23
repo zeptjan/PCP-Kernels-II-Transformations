@@ -1,0 +1,448 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,array,graphicx}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr,titlesec,xcolor}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{162D43}\definecolor{jade}{HTML}{006D64}
+\definecolor{rust}{HTML}{A33D19}\definecolor{blue}{HTML}{2658A6}
+\definecolor{mute}{HTML}{4D6578}\definecolor{wash}{HTML}{EDF6F4}
+\colorlet{oneX}{rust}
+\usepackage[colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,pdftitle={One arc recolouring and exponentially many PCP-kernels},pdfauthor={zeptjan}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{jade}\bfseries PCP-KERNELS\quad / \quad II}
+\fancyhead[R]{\sffamily\footnotesize\color{mute}zeptjan\quad\textbullet\quad 23 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}Research draft\quad / \quad Human review pending}
+\fancyfoot[R]{\sffamily\small\color{jade}\bfseries\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\color{jade}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{jade}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-18pt}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\pc}{\rightsquigarrow}
+\newcommand{\K}{\kappa}
+\newcommand{\arr}{\rightarrow}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\lab}[1]{{\sffamily\small\bfseries\color{jade}#1}}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont One arc recolouring and exponentially\\many PCP-kernels\par}
+\smallskip
+{\sffamily\large\color{jade}zeptjan}\quad{\sffamily\small\color{mute}Graph theory \enspace/\enspace Research paper II \enspace/\enspace Revision 6}
+\bigskip
+
+\lead{Abstract.}A properly coloured path changes colour at each turn and never repeats a vertex. Strengthening the connected construction in Paper~I, we give strongly connected oriented graphs in which changing the colour of a single arc creates exponentially many kernels for these paths. Every directed cycle remains properly coloured and has the same prescribed length $h\ge4$. The underlying graph is outerplanar, has treewidth two and girth $h$, and is bipartite exactly for even $h$. Exactly $(2h-3)(h-1)$ ordered pairs gain reachability, independently of the number of cycles we attach. No pair loses reachability. We count kernels by size, give a criterion for replacing groups of vertices and derive counting rules for sink replacement and cloning. We also recover nine optional arcs from deletion counts in a family with identical full reachability.
+
+\sub{What one changed arc does}
+A kernel is a choice of vertices. No chosen vertex may reach another by a properly coloured path, and each unchosen vertex must reach a chosen one. A single change of colour can make a previously unreachable vertex an available destination for several starts at once. In the example below this unlocks nine choices. Attaching squares then multiplies the choices while leaving the effect of the colour change on reachability fixed.
+
+\boxnote{For cycles of length four, adding $k\ge0$ squares gives $17+3k$ vertices. Recolouring one arc creates $9\cdot2^k$ kernels of maximum size $k+2$ where no kernel existed. Just five vertices gain access to the same three destinations.}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Squares & Vertices & Before & After & Largest size & At that size\\\midrule
+0 & 17 & 0 & 9 & 2 & 9\\
+1 & 20 & 0 & 21 & 3 & 18\\
+4 & 29 & 0 & 297 & 6 & 144\\
+8 & 41 & 0 & $10\,089$ & 10 & $2\,304$\\
+20 & 77 & 0 & $395\,508\,969$ & 22 & $9\,437\,184$\\\bottomrule
+\end{tabular}
+\end{center}
+Each row gains the same 15 ordered pairs. Python counted kernels by size directly from the path relation. Lean proves the general formula. The supplement plots the final row on page 6.
+
+\sub{What changes relative to earlier work}
+Bai, Fujita and Zhang \cite{bai} asked whether proper colouring of every directed cycle forces a PCP-kernel. Hughes \cite{hughes} gave a seven-vertex counterexample with a sink. The companion to Paper I \cite{first} already gives an exponential change on graphs connected after forgetting directions. Its joining sources prevent strong connectivity. Here, ignoring colours, every vertex can reach every other vertex. The edit affects a fixed set of endpoint pairs even as the graph grows.
+
+Galeana-S\'anchez and Rojas-Monroy \cite{operations} compare kernel counts under graph operations for monochromatic paths. In their middle graph a single arc $u\to v$ becomes two arcs of the same colour. Then $\{v\}$ still absorbs under their rule. Under ours, $u$ cannot reach $v$.
+
+Sections 1--5 prove the main result. Sections 6--9 treat transformations and deletion. Appendices A and B give the alternating-kernel application and the sharp deletion bound.
+
+\page{The theorem and its starting graph}
+All digraphs are finite and loopless. An oriented graph has no opposite pair of arcs. Write $x\pc_D y$ if $D$ has a positive-length directed path from $x$ to $y$ with distinct vertices and distinct colours on consecutive arcs. For a properly coloured cycle we also test the turn from the last arc to the first. A \emph{PCP-kernel} $K$ must satisfy two conditions.
+
+\lead{Independence.}For distinct $x,y\in K$, neither $x\pc_D y$ nor $y\pc_D x$ holds.
+
+\lead{Absorption.}For each $x\notin K$ there is some $y\in K$ with $x\pc_D y$.
+
+Write $\K(D)$ for the number of such sets, counting all sizes. The paths witnessing absorption may pass through other vertices outside $K$.
+
+\lead{Theorem 1.}For integers $h\ge4$ and $k\ge0$ there are two colourings $D_k,D'_k$ of a strongly connected oriented graph with $6h-7+(h-1)k$ vertices. Both use the palette $\{0,1,2\}$, and they differ on one arc. All directed cycles are proper of length $h$ in both. The underlying graph is outerplanar of treewidth two and girth $h$, and is bipartite exactly for even $h$. We have
+\[
+ \K(D_k)=0,\qquad \K(D'_k)=T_k\ge(h-1)^2(h-2)^k,
+\]
+where $T_0=(h-1)^2$, $T_1=(h-1)+(h-1)^2(h-2)$ and
+\[
+ T_{k+2}=(h-2)T_{k+1}+T_k.
+\]
+The largest kernels of $D^\prime_k$ have size $k+2$ and number exactly $(h-1)^2(h-2)^k$. Reachability increases by exactly $S\times R$ for fixed disjoint sets of sizes $2h-3$ and $h-1$ in the starting graph.
+
+\sub{Six chains and two single arcs}
+Use junctions $A,B,C$ with $C\to B$ of colour 1 and $B\to A$ of colour 2. Add the following directed chains with fresh, pairwise disjoint interiors. A chain letter also denotes its set of interior vertices. A chain returning to its own junction forms a directed cycle.
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Chain & Route & Arcs & First colour & Last colour in $D_0$\\\midrule
+$P$ & $A\to A$ & $h$ &0&1\\
+$Q$ & $B\to B$ & $h$ &1&2\\
+$R$ & $C\to C$ & $h$ &2&1\\
+$T$ & $A\to B$ & $h-1$ &0&0\\
+$U$ & $B\to C$ & $h-1$ &0&2\\
+$W$ & $A\to C$ & $h-2$ &1&0\\\bottomrule
+\end{tabular}
+\end{center}
+Working backwards, assign each unfilled arc the least palette colour different from the first and the following colours. For $h=4$ the two arcs of $W$ are already specified. Recolour only the last arc of $U$ to 0 to obtain $D'_0$. Its predecessor has colour 1, and the exits at $C$ have colours 1 and 2. Every previously legal turn remains legal.
+
+For example, at $h=4$ the colours along $U$ change from $(0,1,2)$ to $(0,1,0)$. The first arc of $R$ has colour 2. A path arriving along $U$ can now turn into $R$ because the colours at the junction change from $(2,2)$ to $(0,2)$.
+
+The interiors contribute $6h-10$ vertices. Adding the junctions gives $6h-7$. Counting arcs gives $6h-2$. Following the chains and the two single arcs proves strong connectivity. All interiors are private and only the two indicated single arcs directly join junctions, so there are no opposite arcs.
+
+\page{Cycles and the obstruction to a kernel}
+\begin{center}
+\begin{tikzpicture}[x=1.34cm,y=1.16cm,>=Stealth,thick,
+ dot/.style={circle,fill=ink,inner sep=1.9pt},junc/.style={circle,fill=ink,text=white,inner sep=3.6pt,font=\bfseries\small},
+ every edge/.style={draw,->,line width=1.1pt},cl/.style={fill=white,inner sep=1.2pt,font=\footnotesize\sffamily\bfseries}]
+\node[junc](A) at (-3,0){A};\node[junc](B) at (0,0){B};\node[junc](C) at (3,0){C};
+\foreach \n/\x/\y in {p1/-4/1,p2/-5/0,p3/-4/-1,t1/-2.35/-1.34,t2/-.65/-1.34,u1/.65/-1.34,u2/2.35/-1.34,w/0/-2.45,q1/-.99/1.1,q2/0/2.2,q3/.99/1.1,r1/4/1,r2/5/0,r3/4/-1}{\node[dot](\n) at (\x,\y){};}
+\foreach \s/\t/\col/\num in {A/p1/jade/0,p1/p2/oneX/1,p2/p3/blue/2,p3/A/oneX/1,B/q1/oneX/1,q1/q2/blue/2,q2/q3/jade/0,q3/B/blue/2,C/r1/blue/2,r1/r2/oneX/1,r2/r3/jade/0,r3/C/oneX/1,C/B/oneX/1,B/A/blue/2,A/t1/jade/0,t1/t2/oneX/1,t2/B/jade/0,B/u1/jade/0,u1/u2/oneX/1}{
+\path[\col] (\s) edge node[cl]{\num} (\t);}
+\path[blue] (u2) edge node[cl,text=ink,left=0.02cm,pos=.40]{\textcolor{blue}{2}$\,\to\,$\textcolor{jade}{0}} (C);
+\draw[oneX,->] (A) to[out=-114,in=180] node[cl,pos=.51]{1} (w);
+\draw[jade,->] (w) to[out=0,in=-66] node[cl,pos=.49]{0} (C);
+\foreach \l/\x/\y in {P/-4/0,Q/0/1.15,R/4/0,T/-1.5/-.64,U/1.5/-.64,W/0/-2.82}{\node at (\x,\y){$\l$};}
+\end{tikzpicture}
+
+{\small\color{mute}Figure 1. The 17-vertex starting graph. Numbers are arc colours. The last arc of $U$ is the only edit. The five interiors of $Q$ and $U$ gain all three interiors of $R$ as destinations.}
+\end{center}
+\lead{Cycle structure.}A simple directed cycle either stays on $P,Q,R$ or traverses $T,BA$ or $U,CB$ or $W,CB,BA$. Each has length $h$. The table checks all junction turns, including the closing ones. In the undirected graph the two parallel routes on each of $AB$ and $BC$ give cycles of length $h$. The four subdivisions of the junction triangle using $W$ have lengths $h,2h-2,2h-2,3h-4$. The two middle cycles use different long sides. These and the three attached cycles exhaust all possibilities. Thus the girth is $h$, and all cycle lengths are even precisely when $h$ is even.
+
+Place $A,T,B,U,C,\operatorname{reverse}(W)$ around a circle. The only chords $AB,BC$ share $B$. Insert the interiors of $P,Q,R$ immediately after their roots. No new edge interleaves with an old one. For treewidth start with the bag $\{A,B,C\}$. For each chain from $s$ to $t$ with interiors $x_1,\ldots,x_m$, attach $\{s,t,x_1\}$ and continue with $\{t,x_i,x_{i+1}\}$ for $i<m$. Each edge occurs in a bag and the bags for each vertex form a connected subtree. A cycle rules out width one.
+
+\sub{Why the initial count is zero}
+Number the interior vertices of each chain in the direction of its arrows, starting at 1. For example $B\to U_1\to U_2\to C$ is the chain $U$ in Figure 1.
+
+These are the exact outside destinations from any interior vertex of each listed chain in $D_0$. A destination chain means every one of its interior vertices.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ R&C & P&A,B,Q,T\\
+ Q&B,C,U & U&A,B,C,P,T,W
+\end{array}
+\]
+From $R$, colour 1 blocks $CB$. From $P$, arrival in 1 blocks $W$ and finishing $T$ in 0 blocks $U$. Using $BA$ would repeat $A$. From $Q$, colour 2 blocks $BA$ and then $U$ ends in 2, blocking $R$. From $U$, take $CB$ and then $BA$, with $Q$ blocked. One may stop inside $P,T,W$, but finishing any would repeat a junction.
+
+If $C$ is selected it excludes $P,A,B,T$ by paths through $CB,BA$ or their prefixes, and $Q$ reaches $C$. Thus $P$ cannot be absorbed. With $C$ absent, $R$ must be occupied, excluding $A,B,T,W$ since all reach $R$ through $W$. Between the three remaining chain labels the only options are $P\pc Q\pc U\pc P$. Within each chain all distinct interiors reach one another. Independence permits a choice from at most one of these three chains. Choosing only from $P$ among the three would leave $Q$ unable to reach a chosen vertex. Choosing only from $Q$ leaves $U$ stranded, and choosing only from $U$ leaves $P$ stranded. Choosing from none also fails. Hence no kernel exists.
+
+
+\page{Exactly which pairs change}
+\lead{Lemma 2.}In the starting graph,
+\[
+   {\pc_{D'_0}}\ \setminus\ {\pc_{D_0}}=(Q\cup U)\times R.
+\]
+The left side lists the source and destination of each new connection. Different paths joining the same two vertices count only once.
+
+\lead{Proof.}A newly legal path must make the newly legal turn from the end of $U$ into $R$. Otherwise restoring colour 2 leaves it proper. Once it enters $R$, leaving that chain would revisit $C$. Its endpoint must therefore lie in $R$.
+
+No vertex in $P$ gains access to $R$. A path using the edited arc must reach its tail by an unchanged prefix, and the row for $P$ excludes $U$. Every source outside $P,Q,U$ already reaches any distinct target in $R$. Indeed, $C$ enters directly, $A$ takes $W$, and $B$ takes $BA$ and $W$. Interiors of $T$ or $W$ can finish their chain and continue by the same routes. Distinct interiors of $R$ can follow the proper cycle.
+
+The old rows for $Q$ and $U$ exclude $R$. After the edit every interior of $Q$ can finish $Q$, take $U$ and continue into $R$. Each interior of $U$ uses the corresponding suffix. All these paths are simple. This proves both inclusions.\done
+
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=.52cm,font=\small]
+\foreach \x in {0,1,2}{
+ \pgfmathtruncatemacro{\j}{\x+1}
+ \foreach \y in {0,...,4}{
+  \fill[jade!12] (\x,\y) rectangle ++(.93,.90);
+  \node[jade] at (\x+.46,\y+.45){$\boldsymbol{+}$};}
+ \node at (\x+.46,5.46){$R_{\j}$};}
+\foreach \y/\t in {4/Q_1,3/Q_2,2/Q_3,1/U_1,0/U_2}{\node[left] at (-.03,\y+.45){$\t$};}
+\node at (1.1,6.62){\lab{15 new ordered pairs}};
+\draw[mute!35] (5,-.3)--(5,6.95);
+\begin{scope}[xshift=6.75cm,x=1.64cm]
+\node at (1.23,6.62){\lab{9 kernels}};
+\foreach \x/\j in {0/1,1/2,2/3}{
+ \node at (\x+.48,5.46){$R_{\j}$};
+ \foreach \y/\i in {2.98/1,1.5/2,.02/3}{
+  \fill[blue!9] (\x,\y) rectangle ++(.96,1.34);
+  \node[blue,font=\footnotesize] at (\x+.48,\y+.67){$\{P_{\i},R_{\j}\}$};}}
+\foreach \y/\i in {3.65/1,2.17/2,.69/3}{\node[left] at (0,\y){$P_{\i}$};}
+\end{scope}
+\end{tikzpicture}
+
+\begin{minipage}{.94\linewidth}\small\color{mute}
+\textbf{Figure 2.} On the left, $Q_1$ can now reach $R_1$, so they cannot both be chosen. On the right, $\{P_1,R_1\}$ works because neither reaches the other and together they absorb every outsider. The left grid stays fixed as squares are added. The right grid describes the starting graph alone.
+\end{minipage}
+\end{center}
+\sub{Classification after the edit}
+\lead{Lemma 3.}The kernels of $D'_0$ are precisely $\{p,r\}$ with $p\in P$ and $r\in R$.
+
+\lead{Proof.}The $P$ and $R$ rows do not change. The old argument excluding $C$ still applies, so some $r\in R$ is selected. There cannot be two, since any two are joined by a proper path around the cycle. All vertices outside $P$ other than $r$ now reach $r$. They are excluded by independence. Since $P$ cannot reach $r$, one vertex of $P$ must be selected. Its cycle precludes a second.
+
+Conversely, the two unchanged rows give independence of every such pair. Each other vertex of $P$ reaches $p$ around its cycle. All remaining outsiders reach $r$. There are $h-1$ independent choices on each side.\done
+
+\lead{Matrix interpretation.}With rows indexed by sources, let $M$ and $M'$ be the two zero-one reachability matrices. Their difference is $\mathbf{1}_{Q\cup U}\mathbf{1}_R^{\mathsf T}$, of rank one over any field. This is a direct linear algebra consequence of the rectangle description.
+
+\page{How a new cycle adds choices}
+\boxnote{An attached cycle shares one vertex with the old graph. If a kernel already contains that vertex, its extension is fixed. Otherwise it must choose one new vertex. Why can an attachment at these particular vertices never rescue a graph with no kernel?}
+
+Let $v$ be the first interior vertex of $R$, with incoming colour 2 and outgoing colour $\beta\ne2$. At each step attach a directed $h$-cycle meeting the old graph only at $v$. Write $F$ for its $h-1$ fresh vertices. Give the first two arcs colours $2,\beta$ and the last arc colour $\beta$. Fill the intervening arcs in order with the least colour different from $\beta$ and the previous colour. Use the first fresh vertex as the next attachment vertex. It again has just one incoming arc of colour 2 and one outgoing arc of colour $\beta$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,x=1.19cm,y=1.12cm,
+pt/.style={circle,fill=ink,inner sep=2.5pt},lab/.style={font=\small\sffamily\bfseries,fill=white,inner sep=1.5pt}]
+\node[pt,label=above:$v$](s0) at (0,0){};
+\draw[blue,->] (-1.32,0)--node[lab]{2}(s0);
+\draw[oneX,->] (s0)--node[lab]{1}(-1.32,-1.4);
+\foreach \i/\j in {1/0,2/1,3/2}{
+\node[pt,label=above:$v_{\i}$](s\i) at (2*\i,0){};
+\node[pt](b\i) at (2*\i-.48,-1.45){};
+\node[pt](d\i) at (2*\i-1.52,-1.45){};
+\draw[blue,->] (s\j)--node[lab]{2}(s\i);
+\draw[oneX,->] (s\i)--node[lab]{1}(b\i);
+\draw[jade,->] (b\i)--node[lab]{0}(d\i);
+\draw[oneX,->] (d\i)--node[lab]{1}(s\j);}
+\node[anchor=west,text width=6.25cm,font=\small] at (6.26,-.58){\lab{Figure 3. Three attachments}\\[4pt]Start at $v$. Each square adds three vertices. The first, $v_i$, is the next attachment point. The turns between old and new arcs repeat 2 in one direction and 1 in the other.};
+\end{tikzpicture}
+\end{center}
+\lead{Separation.}A simple path between old vertices cannot detour through $F$, since it would repeat $v$. Each pair of distinct vertices in $F\cup\{v\}$ reaches one another along the new proper cycle. No vertex of $F$ can reach or be reached by an old vertex other than $v$, owing to the repeated colour at the crossing. These facts apply to both colourings. Thus the difference in Lemma 2 persists exactly for every $k$.
+
+\lead{Lemma 4.}Every new kernel restricts to an old kernel. An old kernel containing $v$ extends uniquely. One omitting $v$ extends in exactly $h-1$ ways.
+
+\lead{Proof.}First check the only possible failure of restriction. A fresh member might absorb an unselected $v$ that had no old absorber. We show that there is an old vertex $w\ne v$ such that
+\[
+       v\pc w,\qquad w\pc y\ \Longrightarrow\ y=v\ \text{or}\ v\pc y.
+\]
+Initially take a different interior of $R$. Its only targets lie in $R$ or are $C$, and $v$ can reach all of these except itself. Later take a different interior of the most recently added cycle. Separation gives the same condition.
+
+Independence persists under restriction, and every omitted old vertex except possibly $v$ has an old absorber. If $v$ is omitted and $w$ is selected, then $v$ reaches $w$. If both are omitted, an old selected vertex absorbing $w$ also absorbs $v$ by the displayed implication. This proves restriction. Finally exactly one member of $F\cup\{v\}$ must be selected by independence and absorption of $F$. Each permitted choice works by separation.\done
+
+\sub{The first square, counted by hand}
+With $v=R_1$, the three kernels in the first column of Figure 2 stay unchanged. Each of the other six has three extensions. The count after recolouring is $3\cdot1+6\cdot3=21$. For the exact restriction criterion see the supplement, p.~1.
+
+\page{Why the number grows exponentially}
+Before the edit the count remains zero by Lemma 4 and the initial obstruction. After the edit let $a_k,b_k$ count kernels respectively containing and omitting the next attachment vertex. Lemma 3 gives
+\[
+      a_0=h-1,\qquad b_0=(h-1)(h-2).
+\]
+Of the $h-1$ choices available when the attachment vertex is omitted, one selects the next attachment vertex. The other $h-2$ leave it free. The unique extension of a kernel already containing the attachment vertex leaves the next one free too. Thus
+\[
+ \begin{pmatrix}a_{k+1}\\b_{k+1}\end{pmatrix}
+ =\begin{pmatrix}0&1\\1&h-2\end{pmatrix}
+ \begin{pmatrix}a_k\\b_k\end{pmatrix}.
+\]
+Adding the components gives $T_k=a_k+b_k$. The update sends $(a_k,b_k)$ to $(b_k,a_k+(h-2)b_k)$. Applying it twice gives $T_{k+2}=(h-2)T_{k+1}+T_k$, with the initial values of Theorem 1.
+
+\lead{Counting the largest kernels.}Every starting kernel has size two. Each step adds at most one vertex. Reaching $k+2$ requires omitting the attachment vertex at every step. For $k\ge1$ there are $b_0$ eligible starts. At each of the first $k-1$ steps exactly $h-2$ choices leave the next attachment vertex free. All $h-1$ choices work at the last step. Thus
+\[
+ T_k\ge b_0(h-2)^{k-1}(h-1)=(h-1)^2(h-2)^k.
+\]
+For $k=0$ all $(h-1)^2$ pairs are largest. This proves the bound for all $k$. Each step adds $h-1$ vertices, so even this one size class grows exponentially for fixed $h$.
+
+\lead{Completion of Theorem 1.}A cycle attached at a single vertex preserves strong connectivity. Every new simple cycle, directed or undirected, lies entirely in the new piece since a crossing cycle would revisit the attachment vertex. Insert the fresh vertices in order immediately after their root on the circle. No old chord crosses the new cycle, proving outerplanarity. Extend the width-two decomposition by bags $\{v,x_i,x_{i+1}\}$ along its interior path. For even $h$ the bipartition extends consistently. Each step adds $h-1$ vertices. The reachability rectangle has $(h-1)+(h-2)$ rows and $h-1$ columns by the original chain lengths. This proves the remaining assertions.\done
+
+\sub{Consequences and limits}
+\lead{Paths versus walks.}In $D_0$ the singleton $\{C\}$ absorbs by properly coloured walks. Outside $P\cup\{C\}$ each vertex has a proper simple path to $C$. Vertex $A$ uses $W$, $B$ uses $U$, vertices of $Q$ finish $Q$ and use $U$, and vertices of $T$ finish $T$ and take $BA$ and $W$. Vertices of $R,U,W$ finish their own chains. From $P$ finish at $A$, take $T$ to $B$, then $BA$ and $W$. Only $A$ repeats. The successive junction turns are $(1,0),(0,2),(2,1)$. Walk-kernel existence also follows from the general theorem of Galeana-S\'anchez, Rinc\'on-Galeana and Strausz \cite{walk}. The explicit route bounds the repetition needed here.
+
+\lead{Width and sparsity.}An oriented forest is acyclic, as is its simple proper reachability relation. Repeatedly select a sink of this relation and discard it and its incoming neighbours. This yields a kernel. Thus treewidth two is sharp for the failure of existence among oriented graphs. Before any attachments the three disjoint cycles $P,Q,R$ require at least three feedback vertices and deleting $A,B,C$ suffices. The mean undirected degree is $2+10/(6h-7)$. These last two conclusions concern $k=0$.
+
+\lead{Counting versus listing.}The recurrence uses $k$ updates on integers of growing size. Outputting every kernel individually takes at least $T_k$ outputs. The construction alone gives no general lower bound on the time to decide existence or count implicitly.
+
+
+\page{Replacing sinks and testing strong connectivity}
+\lab{Stage 6}\quad A sink is forced into every kernel. Adding an exit can destroy this argument. The following formula records exactly what replaces it.
+
+\lead{Proposition 5.}Let $S_0$ be the sinks of $D$. For each $s\in S_0$, add a fresh $w_s$ with exactly the arcs $s\to w_s$ of colour $a_s$ and $w_s\to s$ of colour $b_s$. Call the result $H$. For $I\subseteq S_0$, let $D_I$ delete from $D$ every colour-$a_s$ arc entering $s$ for $s\in I$. Then
+\[
+                     \K(H)=\sum_{I\subseteq S_0}\K(D_I).
+\]
+\lead{Proof.}Every pair is closed. Absorption requires at least one endpoint and independence permits at most one. Let $I$ record the selected fresh vertices via their corresponding sinks. Replace those vertices by their original sinks. From an original non-sink, reaching a selected $w_s$ means arriving at $s$ with a colour different from $a_s$ and taking the final arc. This is equivalent to reaching $s$ in $D_I$. Paths between other old endpoints cannot use a pair as a detour. A deleted arc could only have been a final step. Both kernel conditions therefore transfer. The inverse swap works because the unselected endpoint always reaches the selected one. The classes indexed by $I$ are disjoint.\done
+
+The empty term gives $\K(H)\ge\K(D)$. If each $a_s$ was absent on entry, all terms coincide and the multiplier is $2^{|S_0|}$. The only new simple cycles are the pairs themselves, proper precisely when $a_s\ne b_s$. The archive includes a verified nine-vertex sink-free example. An attached pair cannot give strong connectivity to an outside vertex, which motivates a separate construction.
+
+\sub{An eight-vertex strongly connected example}
+\lab{Stage 7}\quad Write $xy$ for $x\to y$. The following rows list the entire graph.
+\[
+\begin{array}{c|l}
+\text{Colour}&\text{Arcs}\\\hline
+0&03,\ 04,\ 32,\ 75\\
+1&07,\ 65,\ 31,\ 53,\ 40\\
+2&13,\ 25,\ 30,\ 56
+\end{array}
+\]
+The directed cycles, written with the closing vertex, are $030,040,131,2532,07530,565$. Removing the two-cycles forced by vertices $1,4,6$ leaves the two longer cycles and $030$. All are proper. Their intersecting union gives strong connectivity.
+
+From 6 only 5 is properly reachable. Exactly one of 5 and 6 is selected. Vertex 5 conflicts with every other vertex, yet 4 cannot reach it. Selecting 6 excludes $0,3,5,7$, which all reach 6. From $1,2,4$ the maximal proper paths are respectively $1325$, $25304$ or $25307$, and $4031$. None reaches 6. Among these three starts the reachability relation is precisely $1\pc2\pc4\pc1$, which has no kernel. The accompanying finite checks also give an eleven-vertex oriented example with only directed triangles.
+
+\page{Cloning vertices}
+\boxnote{Suppose a route visits vertex $v$ twice. Replacing $v$ by two copies lets a path use a different copy on each visit. The colours stay the same. Why might a third copy increase the number of kernels without creating any further routes between distinct original labels?}
+
+\lab{Stage 7}\quad Replace each vertex $i$ by an independent group of $m_i\ge1$ copies. Each old arc induces all arcs of the same colour between the corresponding groups. Write $S=\{i:m_i\ge2\}$. For distinct $i,j$ let $i\,V_S\,j$ mean there is a properly coloured walk from $i$ to $j$ in which only vertices of $S$ may repeat. A \emph{return} at $i$ is a positive such walk from $i$ to itself, with its endpoint repetition permitted and no comparison of last and first colours.
+
+\lead{Theorem 6.}If $\mathcal K(V_S)$ denotes the ordinary kernels of the relation $V_S$, the number of PCP-kernels after cloning is
+\[
+ \sum_{K\in\mathcal K(V_S)}\prod_{i\in K}w_i,\qquad
+ w_i=\begin{cases}m_i&\text{if a return at }i\text{ exists},\\1&\text{otherwise}.\end{cases}
+\]
+In particular, changing a multiplicity above one never changes existence while $S$ remains fixed.
+
+\sub{Why two visits suffice}
+\lead{Proof.}Project a simple path by replacing each copy with its original label. Only labels in $S$ can occur more than once. Conversely, take a shortest allowed walk between two distinct labels. Neither endpoint can recur, since dropping the part before the last visit to the start or after the first visit to the end would shorten the walk.
+
+Suppose an internal label occurs at least three times. Record the colours on the way in and out at three successive visits. A dash marks a colour we do not need.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}[t]{@{}lccc@{}}
+\toprule
+Visit & 1 & 2 & 3\\\midrule
+Incoming & $a$ & $b$ & ---\\
+Outgoing & --- & $c$ & $d$\\\bottomrule
+\end{tabular}\qquad
+\begin{tabular}[t]{@{}ll@{}}\toprule
+Shortcut & Fails only if\\\midrule
+Enter at 1, leave at 2 & $a=c$\\
+Enter at 1, leave at 3 & $a=d$\\
+Enter at 2, leave at 3 & $b=d$\\\bottomrule
+\end{tabular}
+\end{center}
+If all three shortcuts fail, $b=d=a=c$. Yet the middle visit was legal, so $b\ne c$. Some shortcut therefore works. Deleting the intervening portion creates no new repeated label, contradicting minimality. The shortest walk uses each label at most twice. We can now lift it to a simple path by assigning different copies to the two visits, with any prescribed endpoint copies.
+
+\lead{Counting the choices.}For a return at a copied label, stop at the first return and apply the same argument internally. If a return exists, any two distinct copies reach one another, so one selected copy suffices and two conflict. Without a return, the copies cannot reach each other.
+
+Once a group contains a chosen copy, no other copy in that group can reach a chosen outsider. Otherwise the chosen copy could do so too, violating independence. Thus without a return the entire occupied group must be chosen. This explains both weights. Between distinct groups reachability holds for all pairs of copies or for none. Consequently the occupied labels must form a kernel of $V_S$, and every such kernel lifts by making the indicated choices independently.\done
+
+\clearpage
+{\sffamily\small\bfseries\color{jade}7\quad CLONING VERTICES\quad / \quad CONTINUED\par}
+\sub{One cloned vertex}
+Suppose the input is strongly connected of order at least two, and every simple directed cycle is proper. Let $A_0,B_0$ count original kernels omitting and containing $v$, respectively. Write $K(m)$ for the new count when only $v$ is copied. A simple cycle through $v$ gives a return. For $m\ge2$,
+\[
+                  K(m)=K(2)+(m-2)B_0 .
+\]
+To see why, compare the original graph with the relation $V_{\{v\}}$. Any newly reachable pair of distinct labels has a shortest witness visiting $v$ twice internally. Its prefix to the first $v$ is an original proper simple path.
+
+\lead{Independence.}An original kernel containing $v$ cannot acquire a conflict. The source of that conflict would already have reached the selected vertex $v$ in the original graph.
+
+\lead{Absorption.}Conversely, in a kernel of the new relation containing $v$, any outsider that uses a new route to reach a selected label can instead use the old prefix to $v$. Hence exactly $B_0$ label kernels contain $v$. Each has $m$ lifts. Those omitting $v$ have one lift each and their number stays fixed from $m=2$ onwards.
+
+\section{Which transformations preserve kernel choices?}
+\lead{Cycle test for cloning.}Under the preceding hypotheses and $m\ge2$, every cloned cycle is proper exactly when the incoming and outgoing colour sets at $v$ are disjoint. To see necessity, realise any turn $x\to v_1\to y$ on a cycle by lifting a simple return path from $y$ to $x$ through $v_2$ if needed. Use the empty path if $x=y$. Conversely, turns at copies are proper by disjointness. At an ordinary vertex, project a simple cloned cycle starting there and erase internal repeated-vertex detours. The turn there survives on a simple original cycle. Disjointness also lets us erase detours at $v$ in any route. Hence $K(m)=A_0+mB_0$ in this case.
+
+\sub{A five-vertex example}
+Write $ij$ for the arc $i\to j$. Give $01,23$ colour 0, $02,13,40$ colour 1 and $30$ colour 2. Give $04$ colour 0 or 2. Both graphs are strongly connected. Their two directed triangles and the two-cycle through 4 are proper. In each graph $(A_0,B_0)=(3,1)$ at vertex 0.
+
+The only way from 4 to 2 without repeating vertex 0 is $4\to0\to2$. Both arcs have colour 1. Now split 0 into $0_a,0_b$. The following simple path becomes available in both colourings.
+\begin{center}
+\begin{tikzpicture}[x=2.13cm,>=Stealth,thick,
+pt/.style={circle,draw=ink,fill=white,minimum size=7.4mm,inner sep=0pt},
+copy/.style={pt,fill=wash,draw=jade,text=jade}]
+\node[pt](a) at (0,0){$4$};
+\node[copy](b) at (1,0){$0_a$};
+\node[pt](c) at (2,0){$1$};
+\node[pt](d) at (3,0){$3$};
+\node[copy](e) at (4,0){$0_b$};
+\node[pt](f) at (5,0){$2$};
+\foreach \i/\j/\col/\val in {a/b/oneX/1,b/c/jade/0,c/d/oneX/1,d/e/blue/2,e/f/oneX/1}{
+\draw[->,\col] (\i)--node[above,font=\small\bfseries\sffamily]{\val}(\j);}
+\end{tikzpicture}
+\end{center}
+{\small
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Colour of $04$ & All kernels before cloning & All kernels after cloning\\\midrule
+0 & $\{0\},\{1\},\{3\},\{4\}$ & $\{0_a\},\{0_b\},\{1\},\{2\},\{3\},\{4\}$\\
+2 & $\{0\},\{1\},\{3\},\{2,4\}$ & $\{0_a\},\{0_b\},\{1\},\{2\},\{3\}$\\\bottomrule
+\end{tabular}\end{center}}
+The path makes $\{2\}$ a kernel in both graphs. In the second it also destroys the independence of $\{2,4\}$. The counts are six and five despite identical $A_0,B_0,m$. The \code{Boundary} project checks all 32 original and 64 cloned subsets per colouring. Both outputs have the improper cycle $3,0_a,4,0_b,2,3$ with a repeated colour at $0_b$.
+
+\clearpage
+{\sffamily\small\bfseries\color{jade}8\quad KERNEL CHOICES\quad / \quad CONTINUED\par}
+\sub{When can a group of vertices be treated as one label?}
+In the cloning proof we could first choose the labels, then choose copies inside each selected group. The next theorem asks when the same two decisions can be made for more general groups.
+\par
+\lab{Stage~8}\quad Let $R_0$ and $F$ be irreflexive relations on labels and vertices respectively. Partition the vertices into nonempty blocks $B_i$. Restricting to participating blocks restricts the \emph{endpoints} of $F$. When $F$ comes from paths we compute it in the entire graph first. A local kernel is a kernel for $F$ restricted to one block.
+
+For a proposed kernel $J$, call label $i$ \emph{occupied} if its slice $J\cap B_i$ is nonempty. A kernel of a relation satisfies the same independence and absorption rules as in Section 1, using that relation directly.
+
+\lead{Theorem 7.}Assume members of a block reach exactly the same outside vertices. Consider the following assertion for every set $I$ of labels. A subset of $\bigcup_{i\in I}B_i$ is a kernel on that union exactly when its occupied labels form a kernel of $R_0$ restricted to $I$ and each occupied slice is a local kernel. This assertion is equivalent to the following test. For each $i\ne j$ and every local kernel $P$ of $B_j$,
+\[
+ i\,R_0\,j\quad\Longleftrightarrow\quad
+ \text{every member of } B_i \text{ reaches some member of } P \text{ under } F.
+\]
+
+\lead{Why the test is necessary.}Use only $B_i$ and $B_j$ and choose exactly $P$ inside $B_j$. The only remaining issue is whether $P$ absorbs all of $B_i$. On the two labels, the corresponding choice $\{j\}$ works exactly when $i\,R_0\,j$. The proposed correspondence therefore forces the displayed equivalence.
+
+\lead{Why the test suffices.}Suppose first that $J$ is a kernel on the union. If a vertex in an occupied block reaches a chosen vertex outside that block, a chosen member of its own block does too, by equality of the outside destinations. Independence rules this out. Hence each occupied slice absorbs internally and is a local kernel.
+
+Two occupied labels cannot be related by $R_0$, since the test would give a conflict between their slices. In an unoccupied block pick any vertex. It reaches a chosen vertex in some block $B_j$. All its blockmates reach that same vertex. The test gives the required arrow to $j$ on the labels.
+
+Conversely, choose a kernel of labels and a local kernel in every occupied block. A conflict between blocks would, by equality of the outside destinations and the test, give a conflict between labels. Each omitted block has an arrow to a chosen label, so the test guarantees absorption of every vertex in that block. Within each occupied block the local kernel takes care of both conditions.\done
+
+\sub{Why the test checks every local choice}
+Consider two blocks $B_i=\{a\}$ and $B_j=\{b,c\}$. Let the only arrows of the relation $F$ be $a\to b$ and $b\leftrightarrow c$. These arrows already describe the relation being tested. We do not take its transitive closure.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Local choice in $B_j$ & Does it absorb $a$? & Required label decision\\\midrule
+$\{b\}$ & Yes, via $a\to b$ & Include $i\to j$\\
+$\{c\}$ & No & Omit $i\to j$\\\bottomrule
+\end{tabular}\end{center}
+No single label decision works for both. Adding $a\to c$ repairs the example. With $i\to j$ as the only label arrow, the only label kernel is then $\{j\}$ and it lifts to the two kernels $\{b\}$ and $\{c\}$.
+
+\lead{Counting.}With $k_i$ local choices the count is $\sum_K\prod_{i\in K}k_i$ over label kernels. A block with no local kernel contributes zero whenever selected. Compare the undirected substitution formula in \cite{ja}. Correspondences compose by applying the equivalence twice, including on each coarse block.
+
+\input{Deletion}
+\page{Verification and scope}
+\lead{Reproduction.}The archive contains six independent Lake projects using Lean 4.26.0 and the standard library. Run \code{python check.py} in its root with Lean, Lake and Python 3.10 or later installed. To inspect the central result alone, open \code{Lean/Stage8} and run \code{lake build} followed by \code{lake env lean Audit.lean}. The explicit audit lists the axioms for each result.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}p{.235\linewidth}>{\raggedright\arraybackslash}p{.695\linewidth}@{}}
+\toprule
+Project & Where to start\\\midrule
+\code{Stage8} & \code{Amp.Sizes.distribution} proves the counts by size for the construction in Theorem 1. \code{Amp.Sizes.census77} checks the 77-vertex example. \code{Stretch.Six.classify} proves Lemma 3.\\
+\code{Stage6-Lean} & \code{Stretch.Pairs.count\_joined} gives the sink formula. \code{Nine.lean} gives the finite certificate.\\
+\code{Stage7-Lean} & \code{Strong.lean} checks both strongly connected examples.\\
+\code{Cloning}, \code{Boundary} & The one-predecessor special case and the two five-vertex counts.\\
+\code{Stage7-Stability} & \code{Stretch.Fibre.stability} and \code{criterion} check the one-vertex results.\\
+\code{Stage8} & \code{Stretch.Multi.arbitrary\_count} in \code{Return.lean} checks Theorem 6. \code{Stretch.Blocks.two\_block\_criterion} checks Theorem 7.\\
+\code{Stage8} & \code{Bridge} applies Theorem 7. \code{Alternating} and \code{Recovery} prove the deletion and repair results. \code{Spectrum} and \code{Classification} cover Appendix B.\\\bottomrule
+\end{tabular}
+\end{center}
+\small
+Lean certifies planarity by excluding $K_5,K_{3,3}$ minor models and treewidth by elimination. Their interpretation uses standard graph characterisations. The circular order proving outerplanarity is a written argument. Lean certifies cycle length and properness. The six types are enumerated in Section 2. The formal conclusion supplies a rectangle for each $k$. Its identification with the same original vertices follows by tracing \code{startLocal} and \code{keepLocal}. The matrix and three-vertex examples are written arguments.
+
+\code{Amp.Attach.count} treats separated attachments, including failed restriction. \code{Tri.family} covers the four-colour triangle construction (supplement, pp.~5 and 7).
+
+\lead{Trust.}The main results through Appendix A use only standard Lean axioms or subsets thereof. The finite table in Appendix B uses \code{native\_decide}, adding compiler trust. The path reduction, correspondence with kernels and interpretation of the equality cases are proved separately. See \code{VERIFY.md} for the independent computation.
+
+\lead{Attribution and review.}The project was directed by zeptjan. Qwen contributed exploratory arguments and the first five-vertex colouring in Section 8. ChatGPT assisted with constructions, corrections, proofs, formalisation, tests and writing. Other ChatGPT reviews supplied a figure correction, the 36-arc example, the five-or-seven count and the sharper repair. Priority and human review remain open.
+
+\input{Repairs}
+\input{Spectrum}
+\clearpage
+\begingroup
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}\setlength{\itemsep}{7pt}
+\bibitem{alt} P. Delgado-Escalante and H. Galeana-S\'anchez. \href{https://combinatorialpress.com/article/ars/Volume\%20090/volume-90-paper-22.pdf}{Alternating domination in arc-colored digraphs}. \emph{Ars Combinatoria} 90 (2009), 275--288. See pp.~277 and 284--287.\setlength{\parskip}{0pt}
+\bibitem{bai} Y. Bai, S. Fujita and S. Zhang. \href{https://doi.org/10.1016/j.disc.2018.02.014}{Kernels by properly colored paths in arc-colored digraphs}. \emph{Discrete Math.} 341 (2018), 1523--1533. Conjecture 1 and Remark 4.
+\bibitem{hughes} T. B. Hughes. \href{https://hexagonmath.org/2612.05645v1}{Disproof of Conjecture 1 of Bai, Fujita and Zhang on Kernels by Properly Colored Paths}. Hexagon 2612.05645v1 (2026).
+\bibitem{first} zeptjan. \href{https://github.com/zeptjan/PCP-Kernels}{Kernels by properly coloured paths}, Paper I and companion \href{https://github.com/zeptjan/PCP-Kernels/blob/main/SinkChoice.pdf}{\emph{One arc, three kernel counts}} (2026). See the connected-copy construction.
+\bibitem{walk} H. Galeana-S\'anchez, H. Rinc\'on-Galeana and R. Strausz. \href{https://doi.org/10.1007/s00373-022-02469-z}{H-Kernels by Walks}. \emph{Graphs Combin.} 38 (2022). See Theorem 1 of \href{https://arxiv.org/abs/1909.12791}{arXiv:1909.12791}.
+\bibitem{cacti} N. Klamsakul et al. \href{https://arxiv.org/abs/2202.11294}{Maximal Independent Sets in Polygonal Cacti}. arXiv:2202.11294v2 (2022), Theorems 1--2.
+\bibitem{ja} S. Jahari and S. Alikhani. \href{https://arxiv.org/abs/1808.07369}{On the independent domination polynomial of a graph}. arXiv:1808.07369v3 (2018), Theorem 2.3.
+\bibitem{operations} H. Galeana-S\'anchez and R. Rojas-Monroy. \href{https://doi.org/10.1016/j.disc.2007.11.022}{Kernels and some operations in edge-coloured digraphs}. \emph{Discrete Math.} 308 (2008), 6036--6046. Theorems 5.1, 5.2 and 6.1.
+\end{thebibliography}
+\endgroup
+\sub{Scope of the comparison}
+The literature discussion distinguishes a published example from an implication we draw from it. We do not claim priority for the negative answer to an unrestricted odd-cycle statement. The contribution examined in Appendix A concerns the additional colour hypothesis and the finite repairs.
+
+The accessible bibliography of Goldfeder and Tecpa-Galv\'an's \href{https://doi.org/10.1007/s40590-025-00711-1}{survey of Richardson's theorem} lists \cite{alt} as reference 18. We have not verified the survey's discussion of this work. We make no claim about its conclusions or about reliance on a particular proof by later authors.
+\end{document}

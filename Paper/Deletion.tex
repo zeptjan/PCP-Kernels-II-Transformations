@@ -1,0 +1,67 @@
+\page{When a vertex disappears}
+\lead{Two ways to restrict a graph.}In Section 8 we computed reachability once and then restricted its endpoints. Deleting a vertex also removes every path that uses it internally. How much information can that difference reveal?
+
+\boxnote{\textbf{Theorem 8.} There are 512 labelled digraphs with the same properly coloured reachability relation. All lack a PCP-kernel. Every proper induced subgraph of each has one. Each single deletion leaves exactly five or seven kernels, all of size two. Nine specified deletion counts recover the entire labelled graph within the family. Every one of those nine tests is necessary in the worst case.}
+
+\sub{Three blocks with the same outside destinations}
+Take positions $t$ modulo six in blocks $i$ modulo three. All arcs leaving $(i,t)$ have colour $t\bmod 3$. Give every vertex a rotation to $(i,t+1)$ and a crossing to $(i+1,t+3)$. For each odd $t$ independently allow the chord to $(i,t+3)$. Thus nine choices give $2^9$ different labelled graphs with 36 to 45 arcs. We make no assertion about isomorphism classes.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm,ball/.style={circle,draw=ink,fill=white,minimum size=6.5mm,inner sep=0pt,font=\small},arr/.style={->,thick}]
+\foreach \b/\cx in {0/0,1/5.1,2/10.2}{
+ \foreach \t in {0,...,5}{
+   \node[ball] (n\b\t) at ($(\cx,0)+(90-60*\t:1.27)$) {\t};}
+ \foreach \u/\v/\co in {0/1/rust,1/2/blue,2/3/jade,3/4/rust,4/5/blue,5/0/jade}{
+   \draw[arr,\co] (n\b\u)--(n\b\v);}
+ \node[font=\sffamily\small\bfseries,text=mute] at (\cx,-2) {Block \b};}
+\draw[arr,blue] (n01)--node[above,font=\scriptsize]{cross} (n14);
+\draw[arr,blue] (n11)--node[above,font=\scriptsize]{cross} (n24);
+\draw[arr,rust,dashed] (n23)--node[left=1pt,font=\scriptsize]{extra} (n20);
+\end{tikzpicture}
+
+\begin{minipage}{.94\linewidth}\footnotesize\color{mute}
+Labels give $t$. Colours 0, 1 and 2 are red, blue and green. The diagram shows all rotations, two sample crossings and one optional chord. Crossings also run from block 2 back to block 0.\end{minipage}
+
+\end{center}
+\lead{Apply Theorem 7.}A crossing or chord must end a properly coloured path because the next arc would repeat its colour. Within a full block, rotations reach all five other positions. A vertex can rotate to the unique crossing predecessor of any target in the next block and then cross. These are all eleven destinations, regardless of the chords.
+
+Consequently each block has six local singleton kernels. Every one absorbs the preceding block and none absorbs the following block. Theorem 7 gives the directed triangle on the three labels. Around that triangle each label would have to be chosen precisely when its successor is omitted, an impossibility.
+
+\lead{Restricting endpoints.}The same triangle remains if we first compute reachability and then keep any nonempty part of each block. Each retained block still has all its internal pairs and all pairs to the next block. Thus no kernel exists for that restricted relation. Yet for every proper retained set meeting all three blocks, recomputing paths in the induced graph gives a kernel.
+
+\sub{What the two operations remember}
+For instance, delete $(0,0)$. In the original relation $(0,5)$ reaches $(1,3)$ via the deleted vertex. In the induced graph that crossing is gone. The two vertices can now be selected together. Appendix A explains why this particular change matters in a published proof.
+\clearpage
+{\sffamily\small\bfseries\color{jade}9\quad WHEN A VERTEX DISAPPEARS\quad / \quad CONTINUED\par}
+\sub{Every proper induced subgraph has a kernel}
+Induct on the number of retained vertices. If no block is full, there is no alternating cycle. Such a cycle must consist entirely of rotations, including at the closing turn. All arcs flip the parity of $t$, so the shadow is bipartite. The finite repair in Appendix A applies, also for the empty graph.
+
+Otherwise take a full block $B$ immediately after an incomplete block $P$. Write $C$ for the next block. Remove $B$ and obtain a kernel by induction. Restoring $B$ preserves paths among the other vertices, since entering $B$ ends the path. If the kernel meets $C$, every vertex of $B$ reaches that member. Otherwise choose the crossing target in $B$ of a missing vertex of $P$. No surviving vertex outside $B$ reaches this target, which cannot reach $P$. Adjoin it to absorb the rest of $B$.
+
+\sub{Recovering an invisible chord}
+Delete just $p_0$ in $P$, numbering positions relative to it in cyclic order. Let $w_k$ be the crossing target of $p_k$ in $B$, even for $k=0$. The eligibility of chords still uses the original parity.
+\begin{center}
+\begin{tikzpicture}[x=1.75cm,y=1cm,>=Stealth,nd/.style={draw=ink,circle,fill=white,minimum size=8mm,inner sep=0pt},arr/.style={->,thick}]
+\foreach \i in {0,...,5}{
+\node[nd] (w\i) at (\i,0) {$w_{\i}$};
+}
+\node[nd,dashed,text=mute,draw=mute] (p0) at (0,1.55) {$p_0$};
+\draw[mute] (p0.north west)--(p0.south east);
+\draw[->,dashed,mute] (p0)--(w0);
+\foreach \i in {1,...,5}{
+\node[nd] (p\i) at (\i,1.55) {$p_{\i}$};
+\draw[arr,blue] (p\i)--(w\i);}
+\foreach \i/\j in {1/2,2/3,3/4,4/5}{\draw[arr,ink] (p\i)--(p\j);}
+\draw[arr,jade] (p5) to[bend right=32] node[above,font=\small]{optional return} (p2);
+\end{tikzpicture}
+
+\footnotesize\color{mute}Schematic of the relevant moves. Blue marks crossings. The dashed vertex and its crossing are absent.
+\end{center}
+
+
+Any kernel meets $B$. Otherwise $B$ requires a selected vertex in $C$, which excludes all of $P$ and leaves $P$ unabsorbed. So a vertex in $B$ is selected, excluding $C$. Now $C$ needs a member of $P$. Each of $P$ and $B$ contributes at most one member, since its rotations compare every pair in at least one direction.
+
+The pair $\{p_i,w_k\}$ is independent exactly for $k<i$. Earlier chain vertices reach $p_i$, later ones cannot reach $w_k$, and the intact blocks are absorbed. For $i=5$ all five indices $0\le k<5$ work. Otherwise $p_5$ must use its chord to $p_2$. This gives exactly two extra pairs, with $i=2$ and $k=0,1$, since $p_3,p_4$ can rotate to $p_5$ and then take the chord.
+
+\lead{Decoding.}Delete the successor of each possible chord source. Seven kernels means the chord is present, five means it is absent. No other single deletion tests this chord. On the graph with no chords, skipping any one of these tests leaves the graph with that single chord indistinguishable, even for adaptive tests. This proves Theorem 8.\done
+
+With $s$ enabled chords, their $s$ distinct successors give seven kernels and the other $18-s$ deletions give five. Over the family there are $9\cdot256=2{,}304$ instances of seven and $512\cdot18-2{,}304=6{,}912$ instances of five.

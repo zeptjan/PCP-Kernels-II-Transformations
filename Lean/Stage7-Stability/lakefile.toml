@@ -1,0 +1,6 @@
+name = "clone-stability"
+version = "1.0.0"
+defaultTargets = ["Audit"]
+[[lean_lib]]
+name = "Audit"
+roots = ["Stretch","Paths","Pairs","Counting","Cycles","Fibres","Shorten","Stabilize","Formula","Proper","Criterion","CorePCP","Meaning","Connectivity","Creation","Audit"]

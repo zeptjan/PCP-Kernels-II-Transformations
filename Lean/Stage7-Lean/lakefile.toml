@@ -1,0 +1,6 @@
+name = "strong-pcp"
+version = "1.0.0"
+defaultTargets = ["Audit"]
+[[lean_lib]]
+name = "Audit"
+roots = ["CorePCP", "Meaning", "Strong", "Triangle", "Audit"]

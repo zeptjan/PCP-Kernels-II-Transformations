@@ -1,0 +1,6 @@
+name = "stage8"
+version = "1.0.0"
+defaultTargets = ["Audit"]
+[[lean_lib]]
+name = "Audit"
+roots = ["Stretch","Paths","Pairs","Cycles","Counting","Fibres","Shorten","Stabilize","Formula","Proper","Criterion","Multi","Selections","Products","Palettes","Blocks","Weights","Composition","Masks","Applications","Return","Obstruction","Chains","Bounds","Links","Family","CheckCycles","Consequences","Size","Small","Detour","Distances","Edges","Width","Girth","Plane","Undirected","Threshold","Recolour","Restored","Feedback","Sparse","Petals","Exact","Chain","Ring","ReachRing","Census","Circuits","Surface","Delta","Seed","Local","Amplification","Results","Paper2Exact","WalkEdit","WalkCount","Stronger","ExtensionLaw","Distribution","TriangleSeed","TriangleLists","TriangleFamily","AttachmentCount","Alternating","Bridge","Spectrum","Classification","Recovery","Audit"]

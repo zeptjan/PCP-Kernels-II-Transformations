@@ -1,0 +1,40 @@
+\appendix
+\page{Alternating kernels and the shadow test}
+Delgado-Escalante and Galeana-S\'anchez \cite{alt} study alternating kernels. Under the local path reading below these are exactly the PCP-kernels studied here. Theorem 8 therefore tests which conclusions about ordinary kernels survive the change of path rule.
+
+\lead{Convention.}A directed path has distinct vertices. We compare adjacent arc colours on that path. One arc qualifies. Independence concerns distinct members of the selected set. For each vertex-induced subgraph we recompute the paths inside it. We call a graph \emph{a-perfect} if every such subgraph has an alternating kernel. The \emph{shadow} forgets colours and keeps directions. Its ordinary kernels use individual arcs, and kernel-perfection requires one in every induced subgraph.
+
+Two phrases on p.~277 of \cite{alt} leave scope ambiguous. We test independence within the proposed set and alternation among arcs of the path under consideration. This agrees with the abstract, Proposition 1 and the path arguments on pp.~280--282. Our comparisons depend on this reading.
+
+\sub{Where restoration can fail}
+In the 36-arc example delete $z=(0,0)$. Section 9 gives the kernel $\{(0,5),(1,3)\}$. Restoring $z$ absorbs it by the arc to $(1,3)$, but creates the path
+\[
+       (0,5)\ \xrightarrow{\ 2\ }\ z\ \xrightarrow{\ 0\ }\ (1,3).
+\]
+The old pair loses independence. This is the missing check in the extension argument on pp.~284--285. All 512 graphs are minimal failures under vertex deletion. Each has one colour per source and three colours overall, contradicting Lemma 7 under this reading.
+
+\lead{Theorems 3 and 4.}Every shadow in the family is bipartite, hence kernel-perfect by the ordinary kernel theorem for digraphs without odd directed cycles. This property passes to all induced shadows. The family therefore contradicts both the universal colouring implication in Theorem 3 and sufficiency of the strong monochromatic test in Theorem 4. Their converses follow by constant colouring and by restriction to monochromatic subgraphs, respectively.
+
+\lead{Corollaries 4, 5 and 7.}There are no odd cycles, so all three odd-cycle conditions hold. Bai, Fujita and Zhang's earlier bipartite example $D_6$ \cite[Remark 4, Fig.~3]{bai} already implies failure of the unrestricted statements. It has mixed outgoing colours. The family of Section 9 retains the common outgoing colour at every vertex.
+
+\lead{Lemma 6 as printed.}Use $a,x,b,y,c,z,a$ with arc colours $0,1,1,2,2,0$ in order and add arcs from $x,y,z$ to a sink $s$ in colours $0,1,2$ respectively. The forced sink excludes $x,y,z$. None of $a,b,c$ reaches $s$, and among them only $a\to b\to c\to a$ is attainable, giving no kernel. Deleting $s$ alone permits $\{x,y,z\}$. Losing any cycle vertex leaves an acyclic reachability relation, where repeatedly choosing a sink and discarding its predecessors gives a kernel. This minimal failure has a sink and fails strong connectivity.
+
+\clearpage
+{\sffamily\small\bfseries\color{jade}A\quad ALTERNATING KERNELS\quad / \quad CONTINUED\par}
+\sub{A sufficient repair and a sharper test}
+Assume a finite loopless digraph with one colour on the arcs leaving each vertex. A sink may be given any mark. Exclude directed cycles that alternate at every turn, including the closing turn. The intact six-cycles of Section 9 explain the importance of this extra assumption.
+
+\boxnote{\textbf{Theorem 9.} Under these assumptions, a-perfection is equivalent to kernel-perfection of the shadow of every strongly connected monochromatic induced subgraph. In particular a kernel-perfect shadow suffices.}
+
+\lead{First, a direct proof of sufficiency for a kernel-perfect shadow.}In any induced subgraph mark each vertex with its outgoing colour. Keep only the arcs whose endpoints have different marks. The resulting digraph is acyclic. Write $S$ for its sinks. Take an ordinary kernel of the original shadow on $S$. Any alternating path starting in $S$ has at most one arc. Thus this set is independent and absorbs the rest of $S$. Every other vertex follows retained arcs to its first visit to $S$. Append an arc inside $S$ to the kernel if needed. The last turn changes colour, and the appended vertex is new. This proves the sufficient condition used in Section 9.
+
+\sub{Proof of the equivalence}
+Necessity follows because in a monochromatic graph only single arcs qualify. For the converse suppose a-perfection fails. Choose an induced subgraph $H$ of smallest order without an alternating kernel.
+
+\lead{Strong connectivity.}This step only needs the outgoing-colour rule. If $H$ is not strong, take a nonempty proper set $T$ with no outgoing arc to its complement. Let $L$ be an alternating kernel on $T$. Let $R$ consist of vertices outside $L$ unable to reach it. Then $R$ misses $T$.
+
+An alternating path between vertices of $R$ stays inside $R$. At the first exit it either reaches $L$ or can continue toward $L$. Indeed the exit is internal, and its next arc can be replaced by any outgoing arc there without changing that turn. Erase repeated-vertex detours in the joined walk. The outgoing colour at the splice stays the same, so this produces a path into $L$, a contradiction. By minimality take a kernel on $R$ and unite it with $L$. No path from $L$ leaves $T$, none from $R$ reaches $L$, and all remaining vertices are absorbed. This contradicts the choice of $H$.
+
+\lead{Monochromaticity.}Form the set $S$ of sinks of the different-mark arcs in $H$ as above. If $S$ is proper, minimality gives an alternating kernel on $S$. It is an ordinary kernel there and the preceding extension argument applies. Hence $S=V(H)$. Every arc preserves marks. Strong connectivity forces a single colour, contradicting the assumed shadow test on $H$.\done
+
+\lead{Universal form.}A finite shadow is kernel-perfect exactly when every source colouring from a fixed nonempty palette with no alternating directed cycle gives an a-perfect graph. The forward direction follows above. For the reverse take a constant colouring.

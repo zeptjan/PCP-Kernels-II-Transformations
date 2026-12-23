@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the revision used and credit zeptjan. This is a research draft."
+title: "One arc recolouring and exponentially many PCP-kernels"
+authors:
+  - name: "zeptjan"
+version: "6"
+abstract: "A research manuscript and Lean verification of kernel counts under recolouring, block substitution and vertex deletion in arc-coloured digraphs."
+keywords:
+  - directed graphs
+  - properly coloured paths
+  - kernels
+  - Lean 4

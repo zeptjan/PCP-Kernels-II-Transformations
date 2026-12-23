@@ -1,0 +1,6 @@
+name = "cloning-boundary"
+version = "1.0.0"
+defaultTargets = ["Boundary"]
+[[lean_lib]]
+name = "Boundary"
+roots = ["CorePCP","Meaning","Connectivity","Boundary"]
